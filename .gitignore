@@ -1,7 +1,5 @@
 __pycache__/
 *.pyc
-partial_charges.csv
-grac_shifts.csv
 grac_shifts.out
 timer.dat
 p2p/
