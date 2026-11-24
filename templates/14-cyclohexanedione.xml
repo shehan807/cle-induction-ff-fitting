@@ -1,0 +1,108 @@
+<ForceField>
+<AtomTypes>
+<Type name="CHD-C00"  class="C00" element="C" mass="12.011" />
+<Type name="CHD-C01"  class="C01" element="C" mass="12.011" />
+<Type name="CHD-O02"  class="O02" element="O" mass="15.999" />
+<Type name="CHD-C03"  class="C03" element="C" mass="12.011" />
+<Type name="CHD-C04"  class="C04" element="C" mass="12.011" />
+<Type name="CHD-C05"  class="C05" element="C" mass="12.011" />
+<Type name="CHD-C06"  class="C06" element="C" mass="12.011" />
+<Type name="CHD-O07"  class="O07" element="O" mass="15.999" />
+<Type name="CHD-H08"  class="H08" element="H" mass="1.008" />
+<Type name="CHD-H09"  class="H09" element="H" mass="1.008" />
+<Type name="CHD-H0A"  class="H0A" element="H" mass="1.008" />
+<Type name="CHD-H0B"  class="H0B" element="H" mass="1.008" />
+<Type name="CHD-H0C"  class="H0C" element="H" mass="1.008" />
+<Type name="CHD-H0D"  class="H0D" element="H" mass="1.008" />
+<Type name="CHD-H0E"  class="H0E" element="H" mass="1.008" />
+<Type name="CHD-H0F"  class="H0F" element="H" mass="1.008" />
+<Type name="CHD-DC00" class="Sh" mass="0" />
+<Type name="CHD-DC01" class="Sh" mass="0" />
+<Type name="CHD-DO02" class="Sh" mass="0" />
+<Type name="CHD-DC03" class="Sh" mass="0" />
+<Type name="CHD-DC04" class="Sh" mass="0" />
+<Type name="CHD-DC05" class="Sh" mass="0" />
+<Type name="CHD-DC06" class="Sh" mass="0" />
+<Type name="CHD-DO07" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="CHD">
+<Atom name="C00"   type="CHD-C00" />
+<Atom name="C01"   type="CHD-C01" />
+<Atom name="O02"   type="CHD-O02" />
+<Atom name="C03"   type="CHD-C03" />
+<Atom name="C04"   type="CHD-C04" />
+<Atom name="C05"   type="CHD-C05" />
+<Atom name="C06"   type="CHD-C06" />
+<Atom name="O07"   type="CHD-O07" />
+<Atom name="H08"   type="CHD-H08" />
+<Atom name="H09"   type="CHD-H09" />
+<Atom name="H0A"   type="CHD-H0A" />
+<Atom name="H0B"   type="CHD-H0B" />
+<Atom name="H0C"   type="CHD-H0C" />
+<Atom name="H0D"   type="CHD-H0D" />
+<Atom name="H0E"   type="CHD-H0E" />
+<Atom name="H0F"   type="CHD-H0F" />
+<Atom name="DC00"  type="CHD-DC00" />
+<Atom name="DC01"  type="CHD-DC01" />
+<Atom name="DO02"  type="CHD-DO02" />
+<Atom name="DC03"  type="CHD-DC03" />
+<Atom name="DC04"  type="CHD-DC04" />
+<Atom name="DC05"  type="CHD-DC05" />
+<Atom name="DC06"  type="CHD-DC06" />
+<Atom name="DO07"  type="CHD-DO07" />
+<Bond from="0" to="1" />
+<Bond from="0" to="2" />
+<Bond from="0" to="3" />
+<Bond from="1" to="6" />
+<Bond from="1" to="10" />
+<Bond from="1" to="11" />
+<Bond from="3" to="4" />
+<Bond from="3" to="12" />
+<Bond from="3" to="13" />
+<Bond from="4" to="5" />
+<Bond from="4" to="14" />
+<Bond from="4" to="15" />
+<Bond from="5" to="6" />
+<Bond from="5" to="7" />
+<Bond from="6" to="8" />
+<Bond from="6" to="9" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="CHD-C00"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-DC00" charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-C01"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-DC01" charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-O02"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-DO02" charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-C03"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-DC03" charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-C04"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-DC04" charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-C05"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-DC05" charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-C06"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-DC06" charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-O07"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-DO07" charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-H08"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-H09"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-H0A"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-H0B"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-H0C"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-H0D"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-H0E"  charge="0" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CHD-H0F"  charge="0" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="CHD-DC00" type2="CHD-C00" charge="0" polarizability="0" thole="1"/>
+  <Particle type1="CHD-DC01" type2="CHD-C01" charge="0" polarizability="0" thole="1"/>
+  <Particle type1="CHD-DO02" type2="CHD-O02" charge="0" polarizability="0" thole="1"/>
+  <Particle type1="CHD-DC03" type2="CHD-C03" charge="0" polarizability="0" thole="1"/>
+  <Particle type1="CHD-DC04" type2="CHD-C04" charge="0" polarizability="0" thole="1"/>
+  <Particle type1="CHD-DC05" type2="CHD-C05" charge="0" polarizability="0" thole="1"/>
+  <Particle type1="CHD-DC06" type2="CHD-C06" charge="0" polarizability="0" thole="1"/>
+  <Particle type1="CHD-DO07" type2="CHD-O07" charge="0" polarizability="0" thole="1"/>
+ </DrudeForce>
+</ForceField>
