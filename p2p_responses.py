@@ -1,5 +1,5 @@
-"""Compute the CamCASP point-to-point (p2p) response for four monomers:
-acetic acid, formamide, imidazole, pyrazole. Geometries in geometries/, GRAC shifts in
+"""Compute the CamCASP point-to-point (p2p) response of the monomers in geometries/ (default: the
+four published ones; name others on the command line). GRAC shifts in
 grac_shifts.csv (run grac_shifts.py first).
 
 The response is the change in electrostatic potential at each of 2000 grid points around
@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 CAMCASP = Path(os.environ["CAMCASP"])
 MOLECULES = ["formamide", "acetic_acid", "imidazole", "pyrazole"]   # cheapest first
 Z = {"H": 1, "C": 6, "N": 7, "O": 8}
-MEMORY_GB = 24
+MEMORY_GB = int(os.environ.get("CAMCASP_MEMORY_GB", 24))   # larger molecules need more
 
 # CamCASP input (.clt); davtz = d-aug-cc-pVTZ
 CLT = """Title {name} : davtz properties
