@@ -1,4 +1,4 @@
-"""Partial atomic charges for acetic acid, formamide, imidazole and pyrazole by five methods:
+"""Partial atomic charges for the molecules of the X23 crystals (typed_pdb.MOLECULES) by five methods:
 MBIS, RESP, MPFIT (fit to a GDMA multipole expansion), AM1-BCC and MPFIT_MBIS (fit to the MBIS
 multipole expansion; used in this work). All but AM1-BCC use HF/aug-cc-pVDZ on the geometries in
 geometries/; AM1-BCC relaxes the geometry with AM1 first.
@@ -14,20 +14,14 @@ from pathlib import Path
 import numpy as np
 from openff.toolkit import Molecule
 
+from typed_pdb import MOLECULES       # crystal -> smiles (bonds/formal charges; geometry comes from the PDB)
+
 warnings.filterwarnings("ignore", message=r".*from_pdb.*")
 
 BASIS = "aug-cc-pvdz"
 METHODS = ["MBIS", "RESP", "MPFIT", "AM1BCC", "MPFIT_MBIS"]
 MBIS = dict(method="scf", basis=BASIS, max_moment=3, max_radial_moment=4, limit=3,   # multipoles up to quadrupoles
             multipole_format="spherical", mbis_d_convergence=9, mbis_radial_points=99, mbis_spherical_points=590)
-
-# smiles set bonds/formal charges; geometry comes from the PDB.
-MOLECULES = {
-    "acetic_acid": "CC(=O)O",
-    "formamide": "NC=O",
-    "imidazole": "c1cnc[nH]1",
-    "pyrazole": "c1cc[nH]n1",
-}
 
 
 def partial_charges(method, mol):
@@ -70,6 +64,8 @@ def partial_charges(method, mol):
         with tempfile.TemporaryDirectory() as d, contextlib.chdir(d):     # resp writes to the cwd
             stage1 = resp.resp([p4], opts)
             resp.set_stage2_constraint(p4, stage1[1], opts)
+            if not opts["constraint_group"]:        # no C-H group to refit: stage 1 is the answer
+                return stage1[1]
             opts.update(RESP_A=0.001, grid=["1_mol_grid.dat"], esp=["1_mol_grid_esp.dat"])
             return resp.resp([p4], opts)[1]
 
