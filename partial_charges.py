@@ -1,7 +1,7 @@
-"""Partial atomic charges for acetic acid, formamide, imidazole and pyrazole by four methods:
-MBIS (used in this work), RESP, MPFIT (fit to a GDMA multipole expansion) and AM1-BCC.
-MBIS, RESP and MPFIT use HF/aug-cc-pVDZ on the geometries in geometries/; AM1-BCC relaxes
-the geometry with AM1 first.
+"""Partial atomic charges for acetic acid, formamide, imidazole and pyrazole by five methods:
+MBIS, RESP, MPFIT (fit to a GDMA multipole expansion), AM1-BCC and MPFIT_MBIS (fit to the MBIS
+multipole expansion; used in this work). All but AM1-BCC use HF/aug-cc-pVDZ on the geometries in
+geometries/; AM1-BCC relaxes the geometry with AM1 first.
 
 Env: environment.yml.  Run: python partial_charges.py
 """
@@ -17,7 +17,9 @@ from openff.toolkit import Molecule
 warnings.filterwarnings("ignore", message=r".*from_pdb.*")
 
 BASIS = "aug-cc-pvdz"
-METHODS = ["MBIS", "RESP", "MPFIT", "AM1BCC"]
+METHODS = ["MBIS", "RESP", "MPFIT", "AM1BCC", "MPFIT_MBIS"]
+MBIS = dict(method="scf", basis=BASIS, max_moment=3, max_radial_moment=4, limit=3,   # multipoles up to quadrupoles
+            multipole_format="spherical", mbis_d_convergence=9, mbis_radial_points=99, mbis_spherical_points=590)
 
 # smiles set bonds/formal charges; geometry comes from the PDB.
 MOLECULES = {
@@ -33,16 +35,22 @@ def partial_charges(method, mol):
     xyz = mol.conformers[0]
     if method == "MBIS":        # density partitioned into atoms (pympfit + Psi4)
         from pympfit import MBISSettings, MoleculeMBISRecord, Psi4MBISGenerator, extract_mbis_charges
-        settings = MBISSettings(method="scf", basis=BASIS, max_moment=3, max_radial_moment=4, limit=3,
-                                multipole_format="spherical", mbis_d_convergence=9,
-                                mbis_radial_points=99, mbis_spherical_points=590)
+        settings = MBISSettings(**MBIS)
         conf, mp = Psi4MBISGenerator.generate(mol, xyz, settings)
         return extract_mbis_charges(MoleculeMBISRecord.from_molecule(mol, conf, mp, settings)).value
 
-    if method == "MPFIT":       # Stone's analytical DMA to rank 8, then charges fit to those multipoles
+    if method == "MPFIT_MBIS":  # MBIS multipoles, then charges fit to them as for MPFIT (pympfit >= 0e7aa7b)
+        from pympfit import (MBISSettings, MoleculeMBISRecord, MPFITSVDSolver, Psi4MBISGenerator,
+                             generate_mpfit_charge_parameter)
+        settings = MBISSettings(**MBIS)
+        conf, mp = Psi4MBISGenerator.generate(mol, xyz, settings)
+        record = MoleculeMBISRecord.from_molecule(mol, conf, mp, settings)
+        return generate_mpfit_charge_parameter([record], solver=MPFITSVDSolver(svd_threshold=1e-4)).value
+
+    if method == "MPFIT":       # Stone's DMA to rank 8 (grid for diffuse functions), then charges fit to those multipoles
         from pympfit import (GDMASettings, MoleculeGDMARecord, MPFITSVDSolver, Psi4GDMAGenerator,
                              generate_mpfit_charge_parameter)
-        settings = GDMASettings(method="scf", basis=BASIS, limit=8, switch=0.0,
+        settings = GDMASettings(method="scf", basis=BASIS, limit=8, switch=4.0,
                                 radius=["H", 0.325, "C", 0.65, "N", 0.65, "O", 0.65])
         conf, mp = Psi4GDMAGenerator.generate(mol, xyz, settings)
         record = MoleculeGDMARecord.from_molecule(mol, conf, mp, settings)

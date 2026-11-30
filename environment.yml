@@ -13,5 +13,5 @@ dependencies:
   - pytest
   - pip
   - pip:
-      - "pympfit @ git+https://github.com/shehan807/pympfit.git"
+      - "pympfit @ git+https://github.com/shehan807/pympfit.git@0e7aa7b"
       - "resp @ git+https://github.com/cdsgroup/resp.git"   # Psi4 RESP plugin

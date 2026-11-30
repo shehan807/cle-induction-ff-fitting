@@ -1,8 +1,9 @@
 # Partial charges
 
-Partial atomic charges for acetic acid, formamide, imidazole, and pyrazole by four
-methods: MBIS (used in this work), RESP, MPFIT, and AM1-BCC. MBIS, RESP and MPFIT use
-HF/aug-cc-pVDZ on the geometries in `geometries/`; AM1-BCC relaxes the geometry first.
+Partial atomic charges for acetic acid, formamide, imidazole, and pyrazole by five
+methods: MBIS, RESP, MPFIT (on GDMA multipoles), AM1-BCC, and MPFIT_MBIS (MPFIT on MBIS
+multipoles; used in this work). All but AM1-BCC use HF/aug-cc-pVDZ on the geometries in
+`geometries/`; AM1-BCC relaxes the geometry first.
 
 Setup:
 
@@ -100,13 +101,13 @@ About 25 min for `"transferability"`, 2 min for `"sapt2013"`.
 
 # Force field XMLs
 
-OpenMM Drude force fields from the MBIS charges and the polarizabilities (run
+OpenMM Drude force fields from the partial charges and the polarizabilities (run
 `partial_charges.py` and `polarizabilities.py` first). Run:
 
     micromamba run -n cle-mbis python force_field_xml.py
 
-Writes `force_fields/<method>/<molecule>.xml` (one force field per charge method; MBIS is the
-one used in this work) from the templates in `templates/`; only the charges and polarizabilities
+Writes `force_fields/<method>/<molecule>.xml` (one force field per charge method; MPFIT_MBIS is
+the one used in this work) from the templates in `templates/`; only the charges and polarizabilities
 change. Check them with:
 
     micromamba run -n cle-mbis python -m pytest test_force_field_xml.py

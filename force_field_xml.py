@@ -1,5 +1,5 @@
 """Write OpenMM Drude force field XMLs for acetic acid, formamide, imidazole and pyrazole from the
-charges in partial_charges.csv (one force field per charge method; MBIS is the one used in this work)
+charges in partial_charges.csv (one force field per charge method; MPFIT_MBIS is the one used in this work)
 and the polarizabilities in polarizabilities.csv (run partial_charges.py and polarizabilities.py first).
 
 Each heavy atom carries a Drude particle of charge q_D = -sqrt(k alpha), k = 0.1 au; its core
