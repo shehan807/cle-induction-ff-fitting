@@ -45,7 +45,7 @@ def partial_charges(method, mol):
         settings = MBISSettings(**MBIS)
         conf, mp = Psi4MBISGenerator.generate(mol, xyz, settings)
         record = MoleculeMBISRecord.from_molecule(mol, conf, mp, settings)
-        return generate_mpfit_charge_parameter([record], solver=MPFITSVDSolver(svd_threshold=1e-4)).value
+        return generate_mpfit_charge_parameter([record], solver=MPFITSVDSolver(svd_threshold=1e-6)).value
 
     if method == "MPFIT":       # Stone's DMA to rank 8 (grid for diffuse functions), then charges fit to those multipoles
         from pympfit import (GDMASettings, MoleculeGDMARecord, MPFITSVDSolver, Psi4GDMAGenerator,
@@ -54,7 +54,7 @@ def partial_charges(method, mol):
                                 radius=["H", 0.325, "C", 0.65, "N", 0.65, "O", 0.65])
         conf, mp = Psi4GDMAGenerator.generate(mol, xyz, settings)
         record = MoleculeGDMARecord.from_molecule(mol, conf, mp, settings)
-        return generate_mpfit_charge_parameter([record], solver=MPFITSVDSolver(svd_threshold=1e-4)).value
+        return generate_mpfit_charge_parameter([record], solver=MPFITSVDSolver(svd_threshold=1e-6)).value
 
     if method == "RESP":        # two-stage restrained fit to the ESP on 1.4-2.0 x vdW shells (Psi4 resp)
         import psi4
