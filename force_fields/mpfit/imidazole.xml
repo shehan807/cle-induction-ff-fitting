@@ -57,20 +57,20 @@
  </Residue>
  </Residues>
  <NonbondedForce coulomb14scale="0" lj14scale="0">
-  <Atom type="IM-N0" charge="0.78931552" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-N0" charge="0.67543943" sigma="1.00000" epsilon="0.00000" />
   <Atom type="IM-DN0" charge="-1.00032696" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-H0" charge="0.26035263" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-N00" charge="0.32241958" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-H0" charge="0.34446909" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-N00" charge="0.49835320" sigma="1.00000" epsilon="0.00000" />
   <Atom type="IM-DN00" charge="-1.00032696" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-C1" charge="1.71981657" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-C1" charge="1.43576189" sigma="1.00000" epsilon="0.00000" />
   <Atom type="IM-DC1" charge="-1.23623264" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-H1" charge="0.05186359" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-C2" charge="0.97200175" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-H1" charge="0.13717753" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-C2" charge="1.07169448" sigma="1.00000" epsilon="0.00000" />
   <Atom type="IM-DC2" charge="-1.23623264" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-H2" charge="0.20389600" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-C21" charge="1.15864212" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-H2" charge="0.17298140" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-C21" charge="1.20475171" sigma="1.00000" epsilon="0.00000" />
   <Atom type="IM-DC21" charge="-1.23623264" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-H21" charge="0.23104405" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-H21" charge="0.16872467" sigma="1.00000" epsilon="0.00000" />
  </NonbondedForce>
  <DrudeForce>
   <Particle type1="IM-DC21" type2="IM-C21" charge="-1.23623264" polarizability="0.00226466" thole="1" />
