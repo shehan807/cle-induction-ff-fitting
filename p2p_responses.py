@@ -62,8 +62,11 @@ def write_clt(name, run_dir):
     labels, elements, xyz = read_geometry(HERE / "geometries" / f"{name}.pdb")
     with open(HERE / "grac_shifts.csv") as f:
         grac = next(row for row in csv.DictReader(f) if row["molecule"] == name)
+    # Psi4 (CamCASP's SCF) reads only <element><digits> site names; LigParGen names the 11th atom
+    # onwards like H0A, so those sites are named by their index instead
+    sites = [lab if lab[len(el):].isdigit() else f"{el}{i}" for i, (lab, el) in enumerate(zip(labels, elements))]
     atoms = "\n".join(f"{lab:<4} {Z[el]:>6.1f} {x:>16.8f} {y:>16.8f} {z:>16.8f}   Type {el}"
-                      for lab, el, (x, y, z) in zip(labels, elements, xyz))
+                      for lab, el, (x, y, z) in zip(sites, elements, xyz))
     clt = run_dir / f"{name}.clt"
     clt.write_text(CLT.format(name=name, ip=float(grac["ip_au"]), homo=float(grac["homo_au"]),
                               atoms=atoms, memory=MEMORY_GB))
