@@ -48,6 +48,8 @@ RADIUS = 1                   # transferability_conditioned: bonds out to which e
 COVALENT_RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "O": 0.66}   # angstrom; Cordero et al. 2008
 K = 0.1                      # Drude spring constant (au). Ref: legacy_fortran/variable.f90:14
 THOLE = 2.0                  # Thole damping parameter. Ref: legacy_fortran/variable.f90:15
+MIX = 0.5                    # each relaxation step moves the Drudes half the way; the Fortran's 0.1 (Ref:
+                             # legacy_fortran/scf_drude.f90:124, step) gives the same fit, ~3x slower
 BOHR3_TO_A3 = ANG_TO_BOHR ** -3
 START = {"C": 12.0, "N": 7.0, "O": 10.0}   # starting guesses (bohr^3), as in the production .constraint files
 
@@ -98,16 +100,17 @@ def field_on_drudes(drudes, probes, cores, q):
 
 
 def relax_drudes(probes, cores, q, tol=1e-8, max_steps=2000):
-    """Drude positions where the field force q*E balances the spring k*(drude - core). Unsettled
+    """Drude positions where the field force q*E balances the spring k*(drude - core). Each step
+    moves the Drudes MIX of the way to where the current field would balance them; moving all the
+    way (MIX = 1) oscillates without settling for larger aromatic molecules (naphthalene). Unsettled
     after max_steps (only at unphysically large trial alpha), the fit sees a large error there.
-    Zero force of thesis eq A.12. Ref: legacy_fortran/scf_drude.f90:117-164 (findpositionshell,
-    which mixes in 0.1 of each step)"""
+    Zero force of thesis eq A.12. Ref: legacy_fortran/scf_drude.f90:117-164 (findpositionshell)"""
     drudes = np.broadcast_to(cores, (len(probes), *cores.shape)).copy()
     for _ in range(max_steps):
         force = q[None, :, None] * field_on_drudes(drudes, probes, cores, q)
         if np.max(np.abs(force - K * (drudes - cores))) < tol:
             break
-        drudes = cores + force / K
+        drudes += MIX * (cores + force / K - drudes)
     return drudes
 
 
