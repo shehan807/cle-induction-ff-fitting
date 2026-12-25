@@ -22,6 +22,8 @@ BASIS = "aug-cc-pvdz"
 METHODS = ["MBIS", "RESP", "MPFIT", "AM1BCC", "MPFIT_MBIS"]
 MBIS = dict(method="scf", basis=BASIS, max_moment=3, max_radial_moment=4, limit=3,   # multipoles up to quadrupoles
             multipole_format="spherical", mbis_d_convergence=9, mbis_radial_points=99, mbis_spherical_points=590)
+MPFIT_ATOM_RADIUS = 7.0     # bohr: MPFIT site radius, both partitions (lowest X23 mean WTMAD, charge_settings_scan)
+MPFIT_MBIS = dict(MBIS, max_moment=4, limit=4, mpfit_atom_radius=MPFIT_ATOM_RADIUS)   # MBIS multipoles up to octupoles
 
 
 def partial_charges(method, mol):
@@ -36,7 +38,7 @@ def partial_charges(method, mol):
     if method == "MPFIT_MBIS":  # MBIS multipoles, then charges fit to them as for MPFIT (pympfit >= 0e7aa7b)
         from pympfit import (MBISSettings, MoleculeMBISRecord, MPFITSVDSolver, Psi4MBISGenerator,
                              generate_mpfit_charge_parameter)
-        settings = MBISSettings(**MBIS)
+        settings = MBISSettings(**MPFIT_MBIS)
         conf, mp = Psi4MBISGenerator.generate(mol, xyz, settings)
         record = MoleculeMBISRecord.from_molecule(mol, conf, mp, settings)
         return generate_mpfit_charge_parameter([record], solver=MPFITSVDSolver(svd_threshold=1e-6)).value
@@ -45,7 +47,7 @@ def partial_charges(method, mol):
         from pympfit import (GDMASettings, MoleculeGDMARecord, MPFITSVDSolver, Psi4GDMAGenerator,
                              generate_mpfit_charge_parameter)
         settings = GDMASettings(method="scf", basis=BASIS, limit=8, switch=4.0,
-                                radius=["H", 0.325, "C", 0.65, "N", 0.65, "O", 0.65])
+                                radius=["H", 0.325, "C", 0.65, "N", 0.65, "O", 0.65], mpfit_atom_radius=MPFIT_ATOM_RADIUS)
         conf, mp = Psi4GDMAGenerator.generate(mol, xyz, settings)
         record = MoleculeGDMARecord.from_molecule(mol, conf, mp, settings)
         return generate_mpfit_charge_parameter([record], solver=MPFITSVDSolver(svd_threshold=1e-6)).value
