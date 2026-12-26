@@ -8,6 +8,8 @@ dependencies:
   - openff-recharge=0.5.3
   - numpy
   - scipy
+  - jax                     # exact-gradient fitter (polarizabilities_jax.py)
+  - networkx                # symmetry-equivalent atoms (family method)
   - ambertools              # AM1-BCC (sqm)
   - openmm
   - pytest

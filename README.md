@@ -82,6 +82,8 @@ polarizable atom type share a polarizability; `SCHEME` at the top of the script 
   to `RADIUS` bonds may combine.
 - `"sapt2013"`: predefined types (one C and one N shared by imidazole and pyrazole, acetic acid's
   two O shared, every other heavy atom its own).
+- `"unconstrained"`: all 23 X23 molecules, every heavy atom its own type, each molecule fitted alone.
+- `"element"`: all 23 X23 molecules, one type per element (C, N, O).
 
 How the five types are chosen: two types are combined only if, after refitting, no molecule's
 fit error (RMS over the grid) rises by more than 10%. Merging stops at five types because every
@@ -99,6 +101,28 @@ Run:
 Prints each type's polarizability and the atoms in it, and writes `polarizabilities.csv`.
 About 25 min for `"transferability"`, 2 min for `"sapt2013"`.
 
+## All 23 X23 molecules: `family.py`
+
+The production atom types for the 23 molecules are built family by family, as in McDaniel and
+Schmidt 2013. The molecules are split into five families (hydrocarbons, acids, amides, heterocycles
+and the rest). `family_order` orders them from their SMILES: the family whose molecules are least
+alike first, then each time the family least like those already done (Morgan fingerprints, Tanimoto
+similarity). The types of the families done so far form a library whose values stay fixed. For each
+family:
+
+1. every heavy atom is its own type and each molecule is fitted alone;
+2. a group of symmetry-equivalent atoms takes a library type of its element if that raises its
+   molecule's fit error by less than 10%;
+3. the atoms left are combined by the same 10% rule as `"transferability"`.
+
+The search fits with exact gradients (`polarizabilities_jax.py`, the same physics in JAX); the
+final values are then fitted on the types found by `polarizabilities.py`'s own fit. Run:
+
+    micromamba run -n cle-mbis python family.py
+
+Writes `polarizabilities_x23.csv` (16 types for the 146 heavy atoms). The search takes about
+1.5 h on 6 cores; the final fit runs on one core and takes a few hours.
+
 # Force field XMLs
 
 OpenMM Drude force fields from the partial charges and the polarizabilities (run
@@ -108,7 +132,8 @@ OpenMM Drude force fields from the partial charges and the polarizabilities (run
 
 Writes `force_fields/<method>/<molecule>.xml` (one force field per charge method; MPFIT_MBIS is
 the one used in this work) from the templates in `templates/`; only the charges and polarizabilities
-change. Check them with:
+change. Set `POLARIZABILITIES = "polarizabilities_x23.csv"` at the top of the script for all 23
+molecules. A polarizability fitted to (near) zero is raised to 0.001 A^3 and reported. Check them with:
 
     micromamba run -n cle-mbis python -m pytest test_force_field_xml.py
 

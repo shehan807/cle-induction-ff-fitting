@@ -9,6 +9,10 @@ response over all (P, Q) pairs. Atoms of one type share a polarizability. SCHEME
                                  to RADIUS bonds may combine
   "sapt2013"                     one type per heavy atom, except acetic acid's two O and the
                                  imidazole + pyrazole C and N, which share
+The next two fit all 23 X23 molecules (X23):
+  "unconstrained"                one type per heavy atom, each molecule fitted alone
+  "element"                      one type per element, all molecules fitted together
+The production types for the 23 molecules are built family by family in family.py.
 
 Equations (McDaniel PhD thesis 2014, Appendix A; molecule m, atoms a, grid points P, Q):
   alpha_a = q_a^2 / k                                                                   (A.14)
@@ -42,7 +46,8 @@ from drude_fit.inputs import ANG_TO_BOHR, read_geometry
 HERE = Path(__file__).resolve().parent
 P2P = HERE / "p2p"
 MOLECULES = ["formamide", "acetic_acid", "imidazole", "pyrazole"]   # same order as p2p_responses.py
-SCHEME = "transferability"   # or "transferability_conditioned", "sapt2013"
+X23 = sorted(p.stem for p in (HERE / "geometries").glob("*.pdb"))   # all 23 molecules
+SCHEME = "transferability"   # or "transferability_conditioned", "sapt2013", "unconstrained", "element"
 LAMBDA = 0.10                # combine two types only if no molecule's fit error rises more than 10%
 RADIUS = 1                   # transferability_conditioned: bonds out to which environments must match
 COVALENT_RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "O": 0.66}   # angstrom; Cordero et al. 2008
@@ -129,10 +134,10 @@ def rms_error(alpha, xyz, grid, response):
     return np.sqrt(np.mean((drude_response[rows, cols] - response[rows, cols]) ** 2))
 
 
-def load():
-    """Labels, elements, coordinates (bohr), grid and response of each molecule."""
+def load(names=None):
+    """Labels, elements, coordinates (bohr), grid and response of each molecule (default MOLECULES)."""
     return {name: (*read_geometry(HERE / "geometries" / f"{name}.pdb"),
-                   *read_p2p(P2P / f"{name}_000.p2p")) for name in MOLECULES}
+                   *read_p2p(P2P / f"{name}_000.p2p")) for name in names or MOLECULES}
 
 
 def ln_rms(name, alpha_of, data):
@@ -319,6 +324,18 @@ def transferability_types(data, radius=None):
             return types, alpha, now
 
 
+def one_type_per_atom(data):
+    """Every heavy atom its own type ("unconstrained")."""
+    return {(m, lab): f"{el}: {m} {lab}" for m, (labels, elements, *_) in data.items()
+            for lab, el in zip(labels, elements) if el != "H"}
+
+
+def element_types(data):
+    """One type per element ("element")."""
+    return {(m, lab): el for m, (labels, elements, *_) in data.items()
+            for lab, el in zip(labels, elements) if el != "H"}
+
+
 def write2csv(types, alpha, path="polarizabilities.csv"):
     """Write (molecule, label, atom type, alpha in bohr^3 and A^3) rows to `path`."""
     with open(path, "w", newline="") as f:
@@ -328,9 +345,15 @@ def write2csv(types, alpha, path="polarizabilities.csv"):
 
 
 def main():
-    data = load()
+    data = load(X23 if SCHEME in ("unconstrained", "element") else MOLECULES)
     if SCHEME == "sapt2013":
         types = sapt2013_types(data)
+        alpha, now = fit_types(types, data)
+    elif SCHEME == "unconstrained":
+        types = one_type_per_atom(data)
+        alpha, now = fit_types(types, data)
+    elif SCHEME == "element":
+        types = element_types(data)
         alpha, now = fit_types(types, data)
     else:
         radius = RADIUS if SCHEME == "transferability_conditioned" else None
@@ -338,7 +361,7 @@ def main():
     print(f"\n{len(alpha)} polarizable atom types ({SCHEME})")
     for t, a in sorted(alpha.items()):
         print(f"  {a:8.4f} bohr^3  {a * BOHR3_TO_A3:.4f} A^3   {t}")
-    for m in MOLECULES:
+    for m in data:
         print(f"  {m:12s} RMS {np.exp(now[m]):.4e}")
     write2csv(types, alpha)
 

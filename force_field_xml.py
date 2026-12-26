@@ -1,10 +1,12 @@
-"""Write OpenMM Drude force field XMLs for acetic acid, formamide, imidazole and pyrazole from the
-charges in partial_charges.csv (one force field per charge method; MPFIT_MBIS is the one used in this work)
-and the polarizabilities in polarizabilities.csv (run partial_charges.py and polarizabilities.py first).
+"""Write OpenMM Drude force field XMLs for the molecules in POLARIZABILITIES from the charges in
+partial_charges.csv (one force field per charge method; MPFIT_MBIS is the one used in this work) and
+those polarizabilities (run partial_charges.py and polarizabilities.py or family.py first).
 
 Each heavy atom carries a Drude particle of charge q_D = -sqrt(k alpha), k = 0.1 au; its core
 keeps q - q_D, so the atom's total charge is still q. The templates in templates/
 give the atom types, bonds and Thole parameters; only charges and polarizabilities are filled in.
+A polarizability fitted to (near) zero is raised to FLOOR_A3: the XML would round it to 0 next to a
+nonzero Drude charge, and the Thole term divides by it.
 
 Run: python force_field_xml.py   (writes force_fields/<method>/<molecule>.xml)
 """
@@ -16,12 +18,14 @@ import numpy as np
 
 from drude_fit.inputs import ANG_TO_BOHR
 from partial_charges import METHODS
-from polarizabilities import THOLE
+from polarizabilities import BOHR3_TO_A3, THOLE
 
 HERE = Path(__file__).resolve().parent
 MOLECULES = ["acetic_acid", "formamide", "imidazole", "pyrazole"]
+POLARIZABILITIES = "polarizabilities.csv"   # the four of MOLECULES; "polarizabilities_x23.csv" (family.py): all 23
 K = 0.1                                  # Drude spring constant (au)
 BOHR3_TO_NM3 = (0.1 / ANG_TO_BOHR) ** 3  # OpenMM wants polarizabilities in nm^3
+FLOOR_A3 = 1e-3                          # A^3; a normal heavy atom is 0.5-2.5
 
 
 def read(path, column):
@@ -35,6 +39,10 @@ def read(path, column):
 
 def write_xml(name, charge, alpha, method="mbis"):
     """Fill templates/<name>.xml with charges (e) and polarizabilities (bohr^3) by atom label."""
+    for lab, a in alpha.items():
+        if a * BOHR3_TO_A3 < FLOOR_A3:
+            print(f"{name} {lab}: polarizability {a * BOHR3_TO_A3:.1e} A^3 raised to {FLOOR_A3} A^3")
+    alpha = {lab: max(a, FLOOR_A3 / BOHR3_TO_A3) for lab, a in alpha.items()}
     tree = ET.parse(HERE / "templates" / f"{name}.xml")
     root = tree.getroot()
     type_of = {a.get("name"): a.get("type") for a in root.iter("Atom") if a.get("name")}
@@ -59,10 +67,10 @@ def write_xml(name, charge, alpha, method="mbis"):
 
 
 def main():
-    alphas = read("polarizabilities.csv", "alpha_bohr3")
+    alphas = read(POLARIZABILITIES, "alpha_bohr3")
     for method in (m.lower() for m in METHODS):
         charges = read("partial_charges.csv", method)
-        for name in MOLECULES:
+        for name in alphas:
             print(f"wrote {write_xml(name, charges[name], alphas[name], method).relative_to(HERE)}")
 
 
