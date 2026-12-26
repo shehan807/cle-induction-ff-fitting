@@ -38,21 +38,21 @@
 </Residues>
 <NonbondedForce coulomb14scale="0.0" lj14scale="0.0">
 
-<Atom type="ACA-C00" charge="1.44293352" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-C00" charge="1.53101418" sigma="1.000000" epsilon="0.000000" />
 <Atom type="ACA-DC00" charge="-0.85281081" sigma="1.000000" epsilon="0.000000" />
 
-<Atom type="ACA-C01" charge="1.28352130" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-C01" charge="1.22253104" sigma="1.000000" epsilon="0.000000" />
 <Atom type="ACA-DC01" charge="-1.23623264" sigma="1.000000" epsilon="0.000000" />
 
-<Atom type="ACA-O02" charge="0.28676929" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-O02" charge="0.27589228" sigma="1.000000" epsilon="0.000000" />
 <Atom type="ACA-DO02" charge="-0.89726769" sigma="1.000000" epsilon="0.000000" />
 
-<Atom type="ACA-O03" charge="0.28602178" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-O03" charge="0.24126231" sigma="1.000000" epsilon="0.000000" />
 <Atom type="ACA-DO03" charge="-0.89726769" sigma="1.000000" epsilon="0.000000" />
-<Atom type="ACA-H04" charge="0.03392883" sigma="1.000000" epsilon="0.000000" />
-<Atom type="ACA-H05" charge="0.03617569" sigma="1.000000" epsilon="0.000000" />
-<Atom type="ACA-H06" charge="0.04250925" sigma="1.000000" epsilon="0.000000" />
-<Atom type="ACA-H07" charge="0.47172506" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-H04" charge="0.04376061" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-H05" charge="0.04595257" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-H06" charge="0.03618408" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-H07" charge="0.48698765" sigma="1.000000" epsilon="0.000000" />
 </NonbondedForce>
  <DrudeForce>
 

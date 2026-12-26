@@ -43,20 +43,20 @@
 </Residue>
 </Residues>
 <NonbondedForce coulomb14scale="0" lj14scale="0">
-<Atom type="PYR-N00" charge="0.58159843" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-N00" charge="0.52541706" sigma="1.000000" epsilon="0.000000" />
 <Atom type="PYR-DN00" charge="-1.00032696" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-N01" charge="0.83729101" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-N01" charge="0.92941372" sigma="1.000000" epsilon="0.000000" />
 <Atom type="PYR-DN01" charge="-1.00032696" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-C02" charge="1.16180748" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-C02" charge="1.23664211" sigma="1.000000" epsilon="0.000000" />
 <Atom type="PYR-DC02" charge="-1.08799737" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-C03" charge="0.75725658" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-C03" charge="0.72948022" sigma="1.000000" epsilon="0.000000" />
 <Atom type="PYR-DC03" charge="-1.08799737" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-C04" charge="1.19653438" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-C04" charge="1.14392293" sigma="1.000000" epsilon="0.000000" />
 <Atom type="PYR-DC04" charge="-1.23623264" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-H05" charge="0.20153495" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-H06" charge="0.16977760" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-H07" charge="0.34215286" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-H08" charge="0.16492874" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-H05" charge="0.20649108" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-H06" charge="0.17648031" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-H07" charge="0.32005473" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-H08" charge="0.14497986" sigma="1.000000" epsilon="0.000000" />
 </NonbondedForce>
  <DrudeForce>
   <Particle type1="PYR-DN00" type2="PYR-N00" charge="-1.00032696" polarizability="0.00148282" thole="1" />
