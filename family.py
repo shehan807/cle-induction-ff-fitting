@@ -210,6 +210,19 @@ def family_atom_types(data, library):
     return atom_types, alpha, inherited_types
 
 
+def library_atom_types(data, order):
+    """The families in `order`, each typed with the library of those before it. Returns atom -> atom type."""
+    J.start_pool(PROCESSES, data)
+    library, atom_types = {}, {}                     # atom type -> alpha; atom -> atom type
+    for family in order:
+        print(f"\n=== {family}: {', '.join(FAMILIES[family])}; library has {len(library)} atom types ===", flush=True)
+        free, alpha, inherited_types = family_atom_types({m: data[m] for m in FAMILIES[family]}, library)
+        library.update(alpha)
+        atom_types.update(free | inherited_types)
+    J.stop_pool()
+    return atom_types
+
+
 def test(order, atom_types):
     """The order and the number of atom types are those of the production run."""
     assert order == ["Rest", "Het", "Acids", "HC", "Amides"], order
@@ -219,14 +232,7 @@ def test(order, atom_types):
 def main():
     order = family_order(FAMILIES)
     data = P.load([m for f in order for m in FAMILIES[f]])
-    J.start_pool(PROCESSES, data)
-    library, atom_types = {}, {}                     # atom type -> alpha; atom -> atom type
-    for family in order:
-        print(f"\n=== {family}: {', '.join(FAMILIES[family])}; library has {len(library)} atom types ===", flush=True)
-        free, alpha, inherited_types = family_atom_types({m: data[m] for m in FAMILIES[family]}, library)
-        library.update(alpha)
-        atom_types.update(free | inherited_types)
-    J.stop_pool()
+    atom_types = library_atom_types(data, order)
     alpha, now = P.fit_types(atom_types, data)       # final values: the paper's own fit on the atom types found
     print(f"\n{len(alpha)} polarizable atom types (family)")
     for t, a in sorted(alpha.items()):

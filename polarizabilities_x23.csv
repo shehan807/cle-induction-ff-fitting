@@ -1,0 +1,147 @@
+molecule,label,atom_type,alpha_bohr3,alpha_A3
+14-cyclohexanedione,C00,"C: 14-cyclohexanedione C00, 14-cyclohexanedione C05",1.8741432731226238e-16,2.7771944015735013e-17
+14-cyclohexanedione,C01,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+14-cyclohexanedione,C03,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+14-cyclohexanedione,C04,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+14-cyclohexanedione,C05,"C: 14-cyclohexanedione C00, 14-cyclohexanedione C05",1.8741432731226238e-16,2.7771944015735013e-17
+14-cyclohexanedione,C06,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+14-cyclohexanedione,O02,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+14-cyclohexanedione,O07,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+acetic_acid,C00,"C: carbon_dioxide C00, cyanamide C00",7.333303797020372,1.086683741963315
+acetic_acid,C01,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+acetic_acid,O02,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+acetic_acid,O03,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+adamantane,C00,"C: 14-cyclohexanedione C00, 14-cyclohexanedione C05",1.8741432731226238e-16,2.7771944015735013e-17
+adamantane,C01,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+adamantane,C02,"C: 14-cyclohexanedione C00, 14-cyclohexanedione C05",1.8741432731226238e-16,2.7771944015735013e-17
+adamantane,C03,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+adamantane,C04,"C: 14-cyclohexanedione C00, 14-cyclohexanedione C05",1.8741432731226238e-16,2.7771944015735013e-17
+adamantane,C05,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+adamantane,C06,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+adamantane,C07,"C: 14-cyclohexanedione C00, 14-cyclohexanedione C05",1.8741432731226238e-16,2.7771944015735013e-17
+adamantane,C08,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+adamantane,C09,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+ammonia,N00,N: ammonia N00,14.349527434933325,2.1263810418892533
+anthracene,C00,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+anthracene,C01,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+anthracene,C02,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+anthracene,C03,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+anthracene,C04,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+anthracene,C05,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+anthracene,C06,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+anthracene,C07,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+anthracene,C08,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+anthracene,C09,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+anthracene,C0A,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+anthracene,C0B,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+anthracene,C0C,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+anthracene,C0D,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+benzene,C00,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+benzene,C01,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+benzene,C02,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+benzene,C03,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+benzene,C04,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+benzene,C05,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+carbon_dioxide,C00,"C: carbon_dioxide C00, cyanamide C00",7.333303797020372,1.086683741963315
+carbon_dioxide,O01,"O: carbon_dioxide O01, carbon_dioxide O02",5.919589626600351,0.8771928702769686
+carbon_dioxide,O02,"O: carbon_dioxide O01, carbon_dioxide O02",5.919589626600351,0.8771928702769686
+cyanamide,C00,"C: carbon_dioxide C00, cyanamide C00",7.333303797020372,1.086683741963315
+cyanamide,N01,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+cyanamide,N02,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+cytosine,C01,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+cytosine,C02,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+cytosine,C03,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+cytosine,C05,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+cytosine,N00,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+cytosine,N04,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+cytosine,N07,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+cytosine,O06,"O: succinic_acid O02, succinic_acid O05",9.675003657813527,1.4336879351232414
+ethyl_carbamate,C01,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+ethyl_carbamate,C02,C: ethyl_carbamate C02,2.9175169639859993e-14,4.323315028833175e-15
+ethyl_carbamate,C05,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+ethyl_carbamate,N03,N: ammonia N00,14.349527434933325,2.1263810418892533
+ethyl_carbamate,O00,"O: carbon_dioxide O01, carbon_dioxide O02",5.919589626600351,0.8771928702769686
+ethyl_carbamate,O04,"O: succinic_acid O02, succinic_acid O05",9.675003657813527,1.4336879351232414
+formamide,C00,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+formamide,N02,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+formamide,O01,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+hexamine,C01,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+hexamine,C02,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+hexamine,C04,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+hexamine,C06,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+hexamine,C07,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+hexamine,C08,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+hexamine,N00,"N: hexamine N00, hexamine N03, hexamine N05, hexamine N09",5.8945418827317506e-05,8.73481176777249e-06
+hexamine,N03,"N: hexamine N00, hexamine N03, hexamine N05, hexamine N09",5.8945418827317506e-05,8.73481176777249e-06
+hexamine,N05,"N: hexamine N00, hexamine N03, hexamine N05, hexamine N09",5.8945418827317506e-05,8.73481176777249e-06
+hexamine,N09,"N: hexamine N00, hexamine N03, hexamine N05, hexamine N09",5.8945418827317506e-05,8.73481176777249e-06
+imidazole,C1,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+imidazole,C2,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+imidazole,C21,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+imidazole,N0,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+imidazole,N00,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+naphthalene,C00,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+naphthalene,C01,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+naphthalene,C02,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+naphthalene,C03,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+naphthalene,C04,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+naphthalene,C05,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+naphthalene,C06,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+naphthalene,C07,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+naphthalene,C08,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+naphthalene,C09,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+oxalic_acid_alpha,C00,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+oxalic_acid_alpha,C01,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+oxalic_acid_alpha,O02,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+oxalic_acid_alpha,O03,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+oxalic_acid_alpha,O04,"O: carbon_dioxide O01, carbon_dioxide O02",5.919589626600351,0.8771928702769686
+oxalic_acid_alpha,O05,"O: carbon_dioxide O01, carbon_dioxide O02",5.919589626600351,0.8771928702769686
+oxalic_acid_beta,C00,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+oxalic_acid_beta,C01,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+oxalic_acid_beta,O02,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+oxalic_acid_beta,O03,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+oxalic_acid_beta,O04,"O: carbon_dioxide O01, carbon_dioxide O02",5.919589626600351,0.8771928702769686
+oxalic_acid_beta,O05,"O: carbon_dioxide O01, carbon_dioxide O02",5.919589626600351,0.8771928702769686
+pyrazine,C01,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+pyrazine,C02,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+pyrazine,C03,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+pyrazine,C05,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+pyrazine,N00,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+pyrazine,N04,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+pyrazole,C02,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+pyrazole,C03,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+pyrazole,C04,"C: imidazole C1, imidazole C21, pyrazine C01, pyrazine C02, pyrazine C03, pyrazine C05, pyrazole C02, pyrazole C03, pyrazole C04",12.804086214369057,1.8973702310689653
+pyrazole,N00,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+pyrazole,N01,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+succinic_acid,C00,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+succinic_acid,C01,"C: carbon_dioxide C00, cyanamide C00",7.333303797020372,1.086683741963315
+succinic_acid,C03,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+succinic_acid,C04,"C: carbon_dioxide C00, cyanamide C00",7.333303797020372,1.086683741963315
+succinic_acid,O02,"O: succinic_acid O02, succinic_acid O05",9.675003657813527,1.4336879351232414
+succinic_acid,O05,"O: succinic_acid O02, succinic_acid O05",9.675003657813527,1.4336879351232414
+succinic_acid,O06,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+succinic_acid,O07,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+triazine,C01,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+triazine,C03,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+triazine,C05,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+triazine,N00,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+triazine,N02,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+triazine,N04,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+trioxane,C00,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+trioxane,C03,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+trioxane,C05,"C: hexamine C01, hexamine C02, hexamine C04, hexamine C06, hexamine C07, hexamine C08, trioxane C00, trioxane C03, trioxane C05",17.811685840530913,2.639420097081975
+trioxane,O01,"O: trioxane O01, trioxane O02, trioxane O04",2.107134810490595e-21,3.122452313533574e-22
+trioxane,O02,"O: trioxane O01, trioxane O02, trioxane O04",2.107134810490595e-21,3.122452313533574e-22
+trioxane,O04,"O: trioxane O01, trioxane O02, trioxane O04",2.107134810490595e-21,3.122452313533574e-22
+uracil,C01,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+uracil,C02,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+uracil,C03,C: acetic_acid C01,16.140216852866736,2.3917338939236448
+uracil,C05,"C: triazine C01, triazine C03, triazine C05",10.046444747829273,1.488729837762165
+uracil,N00,"N: cyanamide N01, cyanamide N02",10.33002961051061,1.5307527878911262
+uracil,N04,N: uracil N04,5.967772174057506,0.8843327887117319
+uracil,O06,"O: 14-cyclohexanedione O02, 14-cyclohexanedione O07, acetic_acid O02, acetic_acid O03, oxalic_acid_alpha O02, oxalic_acid_alpha O03, oxalic_acid_beta O02, oxalic_acid_beta O03, succinic_acid O06, succinic_acid O07",7.368036880319383,1.0918306550019687
+uracil,O07,"O: succinic_acid O02, succinic_acid O05",9.675003657813527,1.4336879351232414
+urea,C00,"C: carbon_dioxide C00, cyanamide C00",7.333303797020372,1.086683741963315
+urea,N01,"N: urea N01, urea N02",12.563088920891063,1.8616581089574953
+urea,N02,"N: urea N01, urea N02",12.563088920891063,1.8616581089574953
+urea,O03,"O: succinic_acid O02, succinic_acid O05",9.675003657813527,1.4336879351232414
