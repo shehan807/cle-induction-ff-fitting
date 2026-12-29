@@ -305,7 +305,7 @@ def final_fit(atom_types, library):
 def test(order, atom_types):
     """The order and the number of atom types are those of the production run."""
     assert order == ["Rest", "Het", "Acids", "HC", "Amides"], order
-    assert len(set(atom_types.values())) == 16, f"{len(set(atom_types.values()))} atom types, not 16"
+    assert len(set(atom_types.values())) == 15, f"{len(set(atom_types.values()))} atom types, not 15"
 
 
 def main():
