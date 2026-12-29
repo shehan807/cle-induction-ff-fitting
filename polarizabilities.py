@@ -185,14 +185,14 @@ def linked(types, names):
         names |= more
 
 
-def fit_types(types, data):
-    """Fit fixed atom types; molecules that share a type are fitted together.
-    Returns ({type: alpha}, {molecule: ln RMS})."""
+def fit_types(types, data, start=None):
+    """Fit fixed atom types; molecules that share a type are fitted together. `start`: type -> alpha
+    (default START). Returns ({type: alpha}, {molecule: ln RMS})."""
     alpha, now, left = {}, {}, set(data)
     while left:
         names = linked(types, {left.pop()})
         left -= set(names)
-        loss, a = fit(types, names, data, {t: START[t[0]] for t in types.values()})
+        loss, a = fit(types, names, data, start or {t: START[t[0]] for t in types.values()})
         alpha.update(a)
         now.update(loss)
     return alpha, now

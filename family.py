@@ -9,13 +9,16 @@ values stay fixed. For each family:
   4. the atoms left combine by the 10% rule of polarizabilities.transferability_types, the atoms of step 3
      held at their library values
 The search fits with exact gradients (polarizabilities_jax.py). The final values are then fitted on the
-types found by polarizabilities.fit_types, as for every scheme in polarizabilities.py.
+types found by polarizabilities.fit, as for every scheme in polarizabilities.py, from four starts (final_fit).
 
 Env: environment.yml.  Run: python family.py   (search ~1.5 h on 24 cores, then the final fit)
 """
 import itertools
 import os
 from collections import namedtuple
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
+from pathlib import Path
 
 import networkx as nx
 import numpy as np
@@ -32,13 +35,14 @@ FAMILIES = {
 }
 PROCESSES = int(os.environ.get("SLURM_CPUS_PER_TASK", os.cpu_count()))   # molecules fitted in parallel
 Candidate = namedtuple("Candidate", "predicted key label atom_types inherited_types names start")   # one trial change
+ZERO = 0.01          # bohr^3: a value below this may be stuck at zero, which a fit over ln alpha cannot leave
 
 
 def family_order(families):
-    """Eq. 30: the family whose molecules are least alike goes first; then, each time, the family farthest
-    from the library so far. Distance between two molecules: 1 - Tanimoto similarity of their Morgan
-    fingerprints (radius 2, 2048 bits); a family's distance to the library: the mean over its molecules
-    of the distance to the nearest library molecule."""
+    """The family whose molecules are least alike goes first; then, each time, the family least like the
+    molecules explored so far. Distance between two molecules: 1 - Tanimoto similarity of their Morgan
+    fingerprints (radius 2, 2048 bits), averaged over all pairs: within the family for the first one, then
+    between the family's molecules and those already explored."""
     from rdkit import Chem, DataStructs
     from rdkit.Chem import AllChem
     from typed_pdb import MOLECULES as SMILES
@@ -48,8 +52,8 @@ def family_order(families):
     within = {f: np.mean([dist(a, b) for a, b in itertools.combinations(mols, 2)]) for f, mols in families.items()}
     order = [max(within, key=within.get)]
     while len(order) < len(families):
-        library = [m for f in order for m in families[f]]
-        far = {f: np.mean([min(dist(m, lib) for lib in library) for m in mols])
+        explored = [m for f in order for m in families[f]]
+        far = {f: np.mean([dist(m, e) for m in mols for e in explored])
                for f, mols in families.items() if f not in order}
         order.append(max(far, key=far.get))
     return order
@@ -93,38 +97,74 @@ def predict_frozen(atom_types, frozen_alpha, names, model):
     return total, dict(zip(keys, np.exp(y)))
 
 
+def current_value(t, current, merged, default):
+    """Atom type t's last fitted alpha (`current`), else the mean of the two it was combined from (`merged`),
+    else `default`."""
+    if t in current:
+        return current[t]
+    if t in merged and all(p in current for p in merged[t]):
+        return np.mean([current[p] for p in merged[t]])
+    return default
+
+
+def lift_zeros(fit, start, loss, alpha):
+    """A fit can leave an atom type stuck at zero: below ZERO at the end although above it at the `start`. Refit
+    once, by `fit` (start -> (ln RMS, alpha)), from `alpha` with those atom types at their element's START, and
+    keep the lower summed ln RMS. Returns (ln RMS, alpha)."""
+    low = sorted(t for t, a in alpha.items() if a < ZERO < start[t])
+    if not low:
+        return loss, alpha
+    try:
+        again, a = fit({t: P.START[t[0]] if t in low else v for t, v in alpha.items()})
+    except AssertionError as e:
+        print(f"  {len(low)} atom types near zero; refit from START failed: {e}", flush=True)
+        return loss, alpha
+    lower = sum(again.values()) < sum(loss.values())
+    print(f"  {len(low)} atom types near zero; refit from START: summed ln RMS {sum(loss.values()):.8f} -> "
+          f"{sum(again.values()):.8f}, {'refit kept' if lower else 'fit kept'}", flush=True)
+    return (again, a) if lower else (loss, alpha)
+
+
 def fit_or_restart(atom_types, names, data, start, frozen_alpha, current, merged):
-    """Fit `names`. A predicted start can be absurd (1e61 A^3 for one 1,4-cyclohexanedione merge) and the
-    fit then fails: restart once from the current values (`current`: atom type -> last fitted alpha;
-    `merged`: atom type -> the two it was combined from), then fall back to polarizabilities_jax's fallbacks."""
+    """Fit `names`. A predicted start can be absurd (1e61 A^3 for one 1,4-cyclohexanedione merge: an atom at
+    zero makes its molecule's quadratic model meaningless), so a start outside 0.1-40 A^3 is replaced by the
+    current value (`current`: atom type -> last fitted alpha; `merged`: atom type -> the two it was combined
+    from) if that is inside, else by START. If the fit fails, restart once from the current values, then fall
+    back to polarizabilities_jax's fallbacks. Last, lift_zeros."""
+    sensible = lambda a: 0.1 <= a * P.BOHR3_TO_A3 <= 40
+    out = [t for t, a in start.items() if not sensible(a)]
+    if out:
+        print(f"  start outside 0.1-40 A^3 for {len(out)} atom types; replaced by current values or START", flush=True)
+    start = dict(start)
+    for t in out:
+        value = current_value(t, current, merged, P.START[t[0]])
+        start[t] = value if sensible(value) else P.START[t[0]]
     try:
         loss, alpha = J.fit(atom_types, names, data, start, frozen=frozen_alpha, fallbacks=False)
     except AssertionError as e:
-        again = {}
-        for t in sorted({t for (m, _), t in atom_types.items() if m in names}):
-            if t in current:
-                again[t] = current[t]
-            elif t in merged and all(p in current for p in merged[t]):
-                again[t] = np.mean([current[p] for p in merged[t]])
-            else:
-                again[t] = start[t]
+        again = {t: current_value(t, current, merged, start[t])
+                 for t in sorted({t for (m, _), t in atom_types.items() if m in names})}
         print(f"fit: {e}; restarting from current values", flush=True)
         try:
             loss, alpha = J.fit(atom_types, names, data, again, frozen=frozen_alpha, fallbacks=False)
         except AssertionError as e2:
             print(f"  restart failed: {e2}; trying fallbacks from the original start", flush=True)
             loss, alpha = J.fit(atom_types, names, data, start, frozen=frozen_alpha)
+    loss, alpha = lift_zeros(lambda s: J.fit(atom_types, names, data, s, frozen=frozen_alpha, fallbacks=False),
+                             start, loss, alpha)
     current.update(alpha)
     return loss, alpha
 
 
-def first_accepted(candidates, tried, now, data, library, current, merged, words):
+def first_accepted(candidates, tried, now, model, data, library, current, merged, words):
     """Refit the candidates from the smallest predicted rise up; return the first that raises no molecule's
-    error by LAMBDA, as (candidate, ln RMS, alpha), or None. `words`: what to print if accepted, if not."""
+    error by LAMBDA, as (candidate, ln RMS, alpha), or None. A candidate predicted to rise more than 1.5 LAMBDA
+    is skipped, unless one of its molecules has an atom near zero in its own fit (step 1): its quadratic model,
+    and so the prediction, then means nothing. `words`: what to print if accepted, if not."""
     limit = np.log1p(P.LAMBDA)                       # LAMBDA as a rise in ln RMS
     for c in sorted(candidates, key=lambda c: c.predicted):
-        if c.predicted > 1.5 * limit:                # predictions are good to about limit / 2
-            break
+        if c.predicted > 1.5 * limit and min(model[m][1].min() for m in c.names) >= np.log(ZERO):
+            continue                                 # predictions are good to about limit / 2
         tried.add(c.key)
         frozen_alpha = {atom: library[t] for atom, t in c.inherited_types.items()}
         loss, alpha = fit_or_restart(c.atom_types, c.names, data, c.start, frozen_alpha, current, merged)
@@ -155,7 +195,8 @@ def inherit_atom_types(atom_types, alpha, now, model, data, library, current, me
                     after, start = predict_frozen(free, {atom: library[u] for atom, u in inherited.items()}, [m], model)
                     candidates.append(Candidate(after - before, (group, t), f"{m} {', '.join(group)}  ->  {t}",
                                                 free, inherited, [m], start))
-            accepted = first_accepted(candidates, tried, now, data, library, current, merged, ("inherited ", "not taken "))
+            accepted = first_accepted(candidates, tried, now, model, data, library, current, merged,
+                                      ("inherited ", "not taken "))
             if accepted is None:
                 break
             c, loss, a = accepted
@@ -182,7 +223,8 @@ def combine_atom_types(atom_types, alpha, now, model, data, inherited_types, lib
             before, _ = predict_frozen(atom_types, frozen_alpha, names, model)
             candidates.append(Candidate((after - before) / len(gaining), (t1, t2), new,
                                         combined, inherited_types, names, start))
-        accepted = first_accepted(candidates, tried, now, data, library, current, merged, ("combined  ", "kept apart"))
+        accepted = first_accepted(candidates, tried, now, model, data, library, current, merged,
+                                  ("combined  ", "kept apart"))
         if accepted is None:
             return atom_types, alpha, now
         c, loss, a = accepted
@@ -211,7 +253,8 @@ def family_atom_types(data, library):
 
 
 def library_atom_types(data, order):
-    """The families in `order`, each typed with the library of those before it. Returns atom -> atom type."""
+    """The families in `order`, each typed with the library of those before it.
+    Returns (atom -> atom type, the library: atom type -> alpha at the end of the search)."""
     J.start_pool(PROCESSES, data)
     library, atom_types = {}, {}                     # atom type -> alpha; atom -> atom type
     for family in order:
@@ -220,7 +263,43 @@ def library_atom_types(data, order):
         library.update(alpha)
         atom_types.update(free | inherited_types)
     J.stop_pool()
-    return atom_types
+    return atom_types, library
+
+
+def _fit_types_from(job):
+    """polarizabilities.fit_types from one start, in a process of its own; None if a fit fails."""
+    p2p, here, atom_types, start = job
+    P.P2P, P.HERE = Path(p2p), Path(here)
+    try:
+        return P.fit_types(atom_types, P.load(sorted({m for m, _ in atom_types})), start)
+    except AssertionError as e:
+        print(f"final fit: {e}", flush=True)
+        return None
+
+
+def final_fit(atom_types, library):
+    """The final values: polarizabilities.fit_types on the atom types found, from four starts at once (one process
+    each): the search's own values (`library`); those with every value below ZERO lifted to 1 bohr^3; half of
+    them, lifted alike; START. From START alone a value can stay at zero (ethyl carbamate C02). Each group of
+    linked molecules keeps its lowest summed ln RMS. Returns ({atom type: alpha}, {molecule: ln RMS})."""
+    starts = {"search": library,
+              "lift": {t: a if a > ZERO else 1.0 for t, a in library.items()},
+              "half": {t: a / 2 if a > ZERO else 1.0 for t, a in library.items()},
+              "START": {t: P.START[t[0]] for t in library}}
+    with ProcessPoolExecutor(len(starts), mp_context=get_context("spawn")) as pool:
+        fits = dict(zip(starts, pool.map(_fit_types_from, [(str(P.P2P), str(P.HERE), atom_types, s)
+                                                            for s in starts.values()])))
+    fits = {which: f for which, f in fits.items() if f is not None}
+    alpha, now, left = {}, {}, {m for m, _ in atom_types}
+    while left:
+        names = P.linked(atom_types, {left.pop()})
+        left -= set(names)
+        which = min(fits, key=lambda w: sum(fits[w][1][m] for m in names))
+        print(f"final fit, {len(names)} molecules from {names[0]}: summed ln RMS "
+              f"{', '.join(f'{w} {sum(f[1][m] for m in names):.8f}' for w, f in fits.items())}; kept {which}", flush=True)
+        alpha.update({t: fits[which][0][t] for (m, _), t in atom_types.items() if m in names})
+        now.update({m: fits[which][1][m] for m in names})
+    return alpha, now
 
 
 def test(order, atom_types):
@@ -232,8 +311,8 @@ def test(order, atom_types):
 def main():
     order = family_order(FAMILIES)
     data = P.load([m for f in order for m in FAMILIES[f]])
-    atom_types = library_atom_types(data, order)
-    alpha, now = P.fit_types(atom_types, data)       # final values: the paper's own fit on the atom types found
+    atom_types, library = library_atom_types(data, order)
+    alpha, now = final_fit(atom_types, library)      # final values: the paper's own fit on the atom types found
     print(f"\n{len(alpha)} polarizable atom types (family)")
     for t, a in sorted(alpha.items()):
         print(f"  {a:8.4f} bohr^3  {a * P.BOHR3_TO_A3:.4f} A^3   {t}")
