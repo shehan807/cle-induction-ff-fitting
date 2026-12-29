@@ -73,55 +73,43 @@ relink the binaries against OpenBLAS:
 # Polarizabilities
 
 Drude polarizabilities fitted to the p2p responses (run `p2p_responses.py` first). Atoms of one
-polarizable atom type share a polarizability; `SCHEME` at the top of the script picks the types:
+polarizable atom type share a polarizability. `polarizabilities.py` holds the model and the fit; on its
+own, `SCHEME` at the top of the script picks fixed types:
 
-- `"transferability"` (default): from the data. Every heavy atom starts as its own type, and two
-  types of the same element are combined whenever that raises no molecule's fit error by more than
-  `LAMBDA` (10%). The four monomers end up with five types for their 17 heavy atoms.
-- `"transferability_conditioned"`: the same, but only atoms whose chemical environments match out
-  to `RADIUS` bonds may combine.
-- `"sapt2013"`: predefined types (one C and one N shared by imidazole and pyrazole, acetic acid's
-  two O shared, every other heavy atom its own).
+- `"sapt2013"` (default): the four monomers, predefined types (one C and one N shared by imidazole
+  and pyrazole, acetic acid's two O shared, every other heavy atom its own).
 - `"unconstrained"`: all 23 X23 molecules, every heavy atom its own type, each molecule fitted alone.
 - `"element"`: all 23 X23 molecules, one type per element (C, N, O).
 
-How the five types are chosen: two types are combined only if, after refitting, no molecule's
-fit error (RMS over the grid) rises by more than 10%. Merging stops at five types because every
-further merge would raise some molecule's error by at least 13.6%; any limit from 3.0% to 13.6%
-gives the same five. Scoring all 5.5 million possible sharings confirmed that these five have the
-lowest mean and worst-molecule error of any five-type model.
-
 The fitting equations are in McDaniel's thesis (2014, Appendix A) and in McDaniel and Schmidt,
-J. Phys. Chem. A 2013; the docstring of `polarizabilities.py` lists them.
-
-Run:
+J. Phys. Chem. A 2013; the docstring of `polarizabilities.py` lists them. Run:
 
     micromamba run -n cle-mbis python polarizabilities.py
 
 Prints each type's polarizability and the atoms in it, and writes `polarizabilities.csv`.
-About 25 min for `"transferability"`, 2 min for `"sapt2013"`.
+About 2 min for `"sapt2013"`.
 
 ## All 23 X23 molecules: `family.py`
 
-The production atom types for the 23 molecules are built family by family, as in McDaniel and
-Schmidt 2013. The molecules are split into five families (hydrocarbons, acids, amides, heterocycles
-and the rest). `family_order` orders them from their SMILES: the family whose molecules are least
-alike first, then each time the family least like those already done (Morgan fingerprints, Tanimoto
-similarity). The types of the families done so far form a library whose values stay fixed. For each
-family:
+The production atom types for the 23 molecules come from the progressive, family-based greedy search
+of Algorithm S1 (SI Section S2). The molecules are split into five families (other small molecules,
+N-heteroaromatics, acids and ketones, hydrocarbons, amides and ureas). `family_order` orders them from
+their SMILES: the family whose molecules are least alike first, then each time the family least like the
+molecules already explored (Morgan fingerprints, Tanimoto similarity). The atom types of the families
+explored so far form the library, whose values stay fixed. For each family:
 
-1. every heavy atom is its own type and each molecule is fitted alone;
-2. a group of symmetry-equivalent atoms takes a library type of its element if that raises its
-   molecule's fit error by less than 10%;
-3. the atoms left are combined by the same 10% rule as `"transferability"`.
+1. every heavy atom is a new type of its own, and each molecule is fitted alone;
+2. atoms are assigned a library type of their element, symmetry-equivalent atoms together;
+3. the remaining new types are merged in pairs of the same element.
 
-The search fits with exact gradients (`polarizabilities_jax.py`, the same physics in JAX); the
-final values are then fitted on the types found by `polarizabilities.py`'s own fit. Run:
+A change of step 2 or 3 is kept only if, upon refitting, no molecule's fit error (RMSE over the grid)
+rises by more than 10%; the changes are tried in order of their estimated rise. The new types left then
+join the library. The search fits with exact gradients (`polarizabilities_jax.py`, the same physics in
+JAX); the final values are fitted on the atom types found by `polarizabilities.py`'s own fit. Run:
 
     micromamba run -n cle-mbis python family.py
 
-Writes `polarizabilities_x23.csv` (16 types for the 146 heavy atoms). The search takes about
-1.5 h on 6 cores; the final fit runs on one core and takes a few hours.
+Writes `polarizabilities_x23.csv` (15 types for the 146 heavy atoms).
 
 # Force field XMLs
 
