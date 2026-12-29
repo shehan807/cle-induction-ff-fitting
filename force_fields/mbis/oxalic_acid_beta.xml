@@ -1,0 +1,67 @@
+<ForceField>
+<AtomTypes>
+<Type name="OXA-C00" class="C00" element="C" mass="12.011" />
+<Type name="OXA-C01" class="C01" element="C" mass="12.011" />
+<Type name="OXA-O02" class="O02" element="O" mass="15.999" />
+<Type name="OXA-O03" class="O03" element="O" mass="15.999" />
+<Type name="OXA-O04" class="O04" element="O" mass="15.999" />
+<Type name="OXA-O05" class="O05" element="O" mass="15.999" />
+<Type name="OXA-H06" class="H06" element="H" mass="1.008" />
+<Type name="OXA-H07" class="H07" element="H" mass="1.008" />
+<Type name="OXA-DC00" class="Sh" mass="0" />
+<Type name="OXA-DC01" class="Sh" mass="0" />
+<Type name="OXA-DO02" class="Sh" mass="0" />
+<Type name="OXA-DO03" class="Sh" mass="0" />
+<Type name="OXA-DO04" class="Sh" mass="0" />
+<Type name="OXA-DO05" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="OXA">
+<Atom name="C00" type="OXA-C00" />
+<Atom name="C01" type="OXA-C01" />
+<Atom name="O02" type="OXA-O02" />
+<Atom name="O03" type="OXA-O03" />
+<Atom name="O04" type="OXA-O04" />
+<Atom name="O05" type="OXA-O05" />
+<Atom name="H06" type="OXA-H06" />
+<Atom name="H07" type="OXA-H07" />
+<Atom name="DC00" type="OXA-DC00" />
+<Atom name="DC01" type="OXA-DC01" />
+<Atom name="DO02" type="OXA-DO02" />
+<Atom name="DO03" type="OXA-DO03" />
+<Atom name="DO04" type="OXA-DO04" />
+<Atom name="DO05" type="OXA-DO05" />
+<Bond from="0" to="1" />
+<Bond from="0" to="3" />
+<Bond from="0" to="4" />
+<Bond from="1" to="2" />
+<Bond from="1" to="5" />
+<Bond from="4" to="7" />
+<Bond from="5" to="6" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="OXA-C00" charge="1.76229747" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-DC00" charge="-1.00397858" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-C01" charge="1.76210951" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-DC01" charge="-1.00397858" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-O02" charge="0.19916236" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-DO02" charge="-0.82412472" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-O03" charge="0.19892408" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-DO03" charge="-0.82412472" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-O04" charge="0.14640658" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-DO04" charge="-0.78369396" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-O05" charge="0.14631284" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-DO05" charge="-0.78369396" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-H06" charge="0.50414826" sigma="1.000000" epsilon="0.000000" />
+<Atom type="OXA-H07" charge="0.50423348" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="OXA-DC00" type2="OXA-C00" charge="-1.00397858" polarizability="0.00149366" thole="1" />
+  <Particle type1="OXA-DC01" type2="OXA-C01" charge="-1.00397858" polarizability="0.00149366" thole="1" />
+  <Particle type1="OXA-DO02" type2="OXA-O02" charge="-0.82412472" polarizability="0.00100644" thole="1" />
+  <Particle type1="OXA-DO03" type2="OXA-O03" charge="-0.82412472" polarizability="0.00100644" thole="1" />
+  <Particle type1="OXA-DO04" type2="OXA-O04" charge="-0.78369396" polarizability="0.00091012" thole="1" />
+  <Particle type1="OXA-DO05" type2="OXA-O05" charge="-0.78369396" polarizability="0.00091012" thole="1" />
+ </DrudeForce>
+</ForceField>

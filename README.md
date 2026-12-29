@@ -114,14 +114,14 @@ Writes `polarizabilities_x23.csv` (15 types for the 146 heavy atoms).
 # Force field XMLs
 
 OpenMM Drude force fields from the partial charges and the polarizabilities (run
-`partial_charges.py` and `polarizabilities.py` first). Run:
+`partial_charges.py` and `family.py` first). Run:
 
     micromamba run -n cle-mbis python force_field_xml.py
 
-Writes `force_fields/<method>/<molecule>.xml` (one force field per charge method; MPFIT_MBIS is
-the one used in this work) from the templates in `templates/`; only the charges and polarizabilities
-change. Set `POLARIZABILITIES = "polarizabilities_x23.csv"` at the top of the script for all 23
-molecules. A polarizability fitted to (near) zero is raised to 0.001 A^3 and reported. Check them with:
+Writes `force_fields/<method>/<molecule>.xml` for all 23 molecules (one force field per charge method;
+MPFIT_MBIS is the one used in this work) from the templates in `templates/`; only the charges and
+polarizabilities change. A polarizability fitted to (near) zero is raised to 0.001 A^3 and reported.
+Check them with:
 
     micromamba run -n cle-mbis python -m pytest test_force_field_xml.py
 

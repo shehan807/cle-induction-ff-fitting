@@ -1,6 +1,6 @@
 """Write OpenMM Drude force field XMLs for the molecules in POLARIZABILITIES from the charges in
 partial_charges.csv (one force field per charge method; MPFIT_MBIS is the one used in this work) and
-those polarizabilities (run partial_charges.py and polarizabilities.py or family.py first).
+those polarizabilities (run partial_charges.py and family.py first).
 
 Each heavy atom carries a Drude particle of charge q_D = -sqrt(k alpha), k = 0.1 au; its core
 keeps q - q_D, so the atom's total charge is still q. The templates in templates/
@@ -21,8 +21,7 @@ from partial_charges import METHODS
 from polarizabilities import BOHR3_TO_A3, THOLE
 
 HERE = Path(__file__).resolve().parent
-MOLECULES = ["acetic_acid", "formamide", "imidazole", "pyrazole"]
-POLARIZABILITIES = "polarizabilities.csv"   # the four of MOLECULES; "polarizabilities_x23.csv" (family.py): all 23
+POLARIZABILITIES = "polarizabilities_x23.csv"   # family.py; "polarizabilities.csv" for the types of polarizabilities.py
 K = 0.1                                  # Drude spring constant (au)
 BOHR3_TO_NM3 = (0.1 / ANG_TO_BOHR) ** 3  # OpenMM wants polarizabilities in nm^3
 FLOOR_A3 = 1e-3                          # A^3; a normal heavy atom is 0.5-2.5

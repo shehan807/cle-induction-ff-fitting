@@ -29,19 +29,19 @@
 </Residue>
 </Residues>
 <NonbondedForce coulomb14scale="0" lj14scale="0">
-<Atom type="FMD-C00" charge="1.59244697" sigma="1.000000" epsilon="0.000000" />
-<Atom type="FMD-DC00" charge="-1.08799737" sigma="1.000000" epsilon="0.000000" />
-<Atom type="FMD-O01" charge="0.29738728" sigma="1.000000" epsilon="0.000000" />
-<Atom type="FMD-DO01" charge="-0.89726769" sigma="1.000000" epsilon="0.000000" />
-<Atom type="FMD-N02" charge="0.28921115" sigma="1.000000" epsilon="0.000000" />
-<Atom type="FMD-DN02" charge="-1.00032696" sigma="1.000000" epsilon="0.000000" />
+<Atom type="FMD-C00" charge="1.50842817" sigma="1.000000" epsilon="0.000000" />
+<Atom type="FMD-DC00" charge="-1.00397858" sigma="1.000000" epsilon="0.000000" />
+<Atom type="FMD-O01" charge="0.33644291" sigma="1.000000" epsilon="0.000000" />
+<Atom type="FMD-DO01" charge="-0.93632332" sigma="1.000000" epsilon="0.000000" />
+<Atom type="FMD-N02" charge="0.31352113" sigma="1.000000" epsilon="0.000000" />
+<Atom type="FMD-DN02" charge="-1.02463694" sigma="1.000000" epsilon="0.000000" />
 <Atom type="FMD-H03" charge="0.08330698" sigma="1.000000" epsilon="0.000000" />
 <Atom type="FMD-H04" charge="0.33007557" sigma="1.000000" epsilon="0.000000" />
 <Atom type="FMD-H05" charge="0.39316246" sigma="1.000000" epsilon="0.000000" />
 </NonbondedForce>
  <DrudeForce>
-  <Particle type1="FMD-DC00" type2="FMD-C00" charge="-1.08799737" polarizability="0.00175412" thole="1" />
-  <Particle type1="FMD-DO01" type2="FMD-O01" charge="-0.89726769" polarizability="0.00119302" thole="1" />
-  <Particle type1="FMD-DN02" type2="FMD-N02" charge="-1.00032696" polarizability="0.00148282" thole="1" />
+  <Particle type1="FMD-DC00" type2="FMD-C00" charge="-1.00397858" polarizability="0.00149366" thole="1" />
+  <Particle type1="FMD-DO01" type2="FMD-O01" charge="-0.93632332" polarizability="0.00129914" thole="1" />
+  <Particle type1="FMD-DN02" type2="FMD-N02" charge="-1.02463694" polarizability="0.00155576" thole="1" />
  </DrudeForce>
 </ForceField>

@@ -1,0 +1,84 @@
+<ForceField>
+<AtomTypes>
+<Type name="TOX-C00" class="C00" element="C" mass="12.011" />
+<Type name="TOX-O01" class="O01" element="O" mass="15.999" />
+<Type name="TOX-O02" class="O02" element="O" mass="15.999" />
+<Type name="TOX-C03" class="C03" element="C" mass="12.011" />
+<Type name="TOX-O04" class="O04" element="O" mass="15.999" />
+<Type name="TOX-C05" class="C05" element="C" mass="12.011" />
+<Type name="TOX-H06" class="H06" element="H" mass="1.008" />
+<Type name="TOX-H07" class="H07" element="H" mass="1.008" />
+<Type name="TOX-H08" class="H08" element="H" mass="1.008" />
+<Type name="TOX-H09" class="H09" element="H" mass="1.008" />
+<Type name="TOX-H0A" class="H0A" element="H" mass="1.008" />
+<Type name="TOX-H0B" class="H0B" element="H" mass="1.008" />
+<Type name="TOX-DC00" class="Sh" mass="0" />
+<Type name="TOX-DO01" class="Sh" mass="0" />
+<Type name="TOX-DO02" class="Sh" mass="0" />
+<Type name="TOX-DC03" class="Sh" mass="0" />
+<Type name="TOX-DO04" class="Sh" mass="0" />
+<Type name="TOX-DC05" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="TOX">
+<Atom name="C00" type="TOX-C00" />
+<Atom name="O01" type="TOX-O01" />
+<Atom name="O02" type="TOX-O02" />
+<Atom name="C03" type="TOX-C03" />
+<Atom name="O04" type="TOX-O04" />
+<Atom name="C05" type="TOX-C05" />
+<Atom name="H06" type="TOX-H06" />
+<Atom name="H07" type="TOX-H07" />
+<Atom name="H08" type="TOX-H08" />
+<Atom name="H09" type="TOX-H09" />
+<Atom name="H0A" type="TOX-H0A" />
+<Atom name="H0B" type="TOX-H0B" />
+<Atom name="DC00" type="TOX-DC00" />
+<Atom name="DO01" type="TOX-DO01" />
+<Atom name="DO02" type="TOX-DO02" />
+<Atom name="DC03" type="TOX-DC03" />
+<Atom name="DO04" type="TOX-DO04" />
+<Atom name="DC05" type="TOX-DC05" />
+<Bond from="0" to="1" />
+<Bond from="0" to="2" />
+<Bond from="0" to="10" />
+<Bond from="0" to="11" />
+<Bond from="1" to="5" />
+<Bond from="2" to="3" />
+<Bond from="3" to="4" />
+<Bond from="3" to="6" />
+<Bond from="3" to="7" />
+<Bond from="4" to="5" />
+<Bond from="5" to="8" />
+<Bond from="5" to="9" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="TOX-C00" charge="1.80670702" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-DC00" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-O01" charge="-0.52669810" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-DO01" charge="-0.02597755" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-O02" charge="-0.52631400" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-DO02" charge="-0.02597755" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-C03" charge="1.80672144" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-DC03" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-O04" charge="-0.52665393" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-DO04" charge="-0.02597755" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-C05" charge="1.80657376" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-DC05" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-H06" charge="0.00982006" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-H07" charge="0.06770816" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-H08" charge="0.06775252" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-H09" charge="0.00985815" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-H0A" charge="0.06748728" sigma="1.000000" epsilon="0.000000" />
+<Atom type="TOX-H0B" charge="0.00966226" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="TOX-DC00" type2="TOX-C00" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="TOX-DO01" type2="TOX-O01" charge="-0.02597755" polarizability="0.00000100" thole="1" />
+  <Particle type1="TOX-DO02" type2="TOX-O02" charge="-0.02597755" polarizability="0.00000100" thole="1" />
+  <Particle type1="TOX-DC03" type2="TOX-C03" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="TOX-DO04" type2="TOX-O04" charge="-0.02597755" polarizability="0.00000100" thole="1" />
+  <Particle type1="TOX-DC05" type2="TOX-C05" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+ </DrudeForce>
+</ForceField>

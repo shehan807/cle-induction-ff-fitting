@@ -1,0 +1,166 @@
+<ForceField>
+<AtomTypes>
+<Type name="ANT-C00" class="C00" element="C" mass="12.011" />
+<Type name="ANT-C01" class="C01" element="C" mass="12.011" />
+<Type name="ANT-C02" class="C02" element="C" mass="12.011" />
+<Type name="ANT-C03" class="C03" element="C" mass="12.011" />
+<Type name="ANT-C04" class="C04" element="C" mass="12.011" />
+<Type name="ANT-C05" class="C05" element="C" mass="12.011" />
+<Type name="ANT-C06" class="C06" element="C" mass="12.011" />
+<Type name="ANT-C07" class="C07" element="C" mass="12.011" />
+<Type name="ANT-C08" class="C08" element="C" mass="12.011" />
+<Type name="ANT-C09" class="C09" element="C" mass="12.011" />
+<Type name="ANT-C0A" class="C0A" element="C" mass="12.011" />
+<Type name="ANT-C0B" class="C0B" element="C" mass="12.011" />
+<Type name="ANT-C0C" class="C0C" element="C" mass="12.011" />
+<Type name="ANT-C0D" class="C0D" element="C" mass="12.011" />
+<Type name="ANT-H0E" class="H0E" element="H" mass="1.008" />
+<Type name="ANT-H0F" class="H0F" element="H" mass="1.008" />
+<Type name="ANT-H0G" class="H0G" element="H" mass="1.008" />
+<Type name="ANT-H0H" class="H0H" element="H" mass="1.008" />
+<Type name="ANT-H0I" class="H0I" element="H" mass="1.008" />
+<Type name="ANT-H0J" class="H0J" element="H" mass="1.008" />
+<Type name="ANT-H0K" class="H0K" element="H" mass="1.008" />
+<Type name="ANT-H0M" class="H0M" element="H" mass="1.008" />
+<Type name="ANT-H0N" class="H0N" element="H" mass="1.008" />
+<Type name="ANT-H0O" class="H0O" element="H" mass="1.008" />
+<Type name="ANT-DC00" class="Sh" mass="0" />
+<Type name="ANT-DC01" class="Sh" mass="0" />
+<Type name="ANT-DC02" class="Sh" mass="0" />
+<Type name="ANT-DC03" class="Sh" mass="0" />
+<Type name="ANT-DC04" class="Sh" mass="0" />
+<Type name="ANT-DC05" class="Sh" mass="0" />
+<Type name="ANT-DC06" class="Sh" mass="0" />
+<Type name="ANT-DC07" class="Sh" mass="0" />
+<Type name="ANT-DC08" class="Sh" mass="0" />
+<Type name="ANT-DC09" class="Sh" mass="0" />
+<Type name="ANT-DC0A" class="Sh" mass="0" />
+<Type name="ANT-DC0B" class="Sh" mass="0" />
+<Type name="ANT-DC0C" class="Sh" mass="0" />
+<Type name="ANT-DC0D" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="ANT">
+<Atom name="C00" type="ANT-C00" />
+<Atom name="C01" type="ANT-C01" />
+<Atom name="C02" type="ANT-C02" />
+<Atom name="C03" type="ANT-C03" />
+<Atom name="C04" type="ANT-C04" />
+<Atom name="C05" type="ANT-C05" />
+<Atom name="C06" type="ANT-C06" />
+<Atom name="C07" type="ANT-C07" />
+<Atom name="C08" type="ANT-C08" />
+<Atom name="C09" type="ANT-C09" />
+<Atom name="C0A" type="ANT-C0A" />
+<Atom name="C0B" type="ANT-C0B" />
+<Atom name="C0C" type="ANT-C0C" />
+<Atom name="C0D" type="ANT-C0D" />
+<Atom name="H0E" type="ANT-H0E" />
+<Atom name="H0F" type="ANT-H0F" />
+<Atom name="H0G" type="ANT-H0G" />
+<Atom name="H0H" type="ANT-H0H" />
+<Atom name="H0I" type="ANT-H0I" />
+<Atom name="H0J" type="ANT-H0J" />
+<Atom name="H0K" type="ANT-H0K" />
+<Atom name="H0M" type="ANT-H0M" />
+<Atom name="H0N" type="ANT-H0N" />
+<Atom name="H0O" type="ANT-H0O" />
+<Atom name="DC00" type="ANT-DC00" />
+<Atom name="DC01" type="ANT-DC01" />
+<Atom name="DC02" type="ANT-DC02" />
+<Atom name="DC03" type="ANT-DC03" />
+<Atom name="DC04" type="ANT-DC04" />
+<Atom name="DC05" type="ANT-DC05" />
+<Atom name="DC06" type="ANT-DC06" />
+<Atom name="DC07" type="ANT-DC07" />
+<Atom name="DC08" type="ANT-DC08" />
+<Atom name="DC09" type="ANT-DC09" />
+<Atom name="DC0A" type="ANT-DC0A" />
+<Atom name="DC0B" type="ANT-DC0B" />
+<Atom name="DC0C" type="ANT-DC0C" />
+<Atom name="DC0D" type="ANT-DC0D" />
+<Bond from="0" to="1" />
+<Bond from="0" to="2" />
+<Bond from="0" to="17" />
+<Bond from="1" to="9" />
+<Bond from="1" to="13" />
+<Bond from="2" to="3" />
+<Bond from="2" to="7" />
+<Bond from="3" to="4" />
+<Bond from="3" to="18" />
+<Bond from="4" to="5" />
+<Bond from="4" to="19" />
+<Bond from="5" to="6" />
+<Bond from="5" to="20" />
+<Bond from="6" to="7" />
+<Bond from="6" to="21" />
+<Bond from="7" to="8" />
+<Bond from="8" to="9" />
+<Bond from="8" to="22" />
+<Bond from="9" to="10" />
+<Bond from="10" to="11" />
+<Bond from="10" to="23" />
+<Bond from="11" to="12" />
+<Bond from="11" to="14" />
+<Bond from="12" to="13" />
+<Bond from="12" to="15" />
+<Bond from="13" to="16" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="ANT-C00" charge="1.11822037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC00" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C01" charge="1.29781202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC01" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C02" charge="1.29781202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC02" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C03" charge="1.10722037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC03" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C04" charge="1.09822037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC04" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C05" charge="1.09822037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC05" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C06" charge="1.10722037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC06" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C07" charge="1.29781202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC07" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C08" charge="1.11822037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC08" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C09" charge="1.29781202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC09" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C0A" charge="1.10722037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC0A" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C0B" charge="1.09822037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC0B" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C0C" charge="1.09822037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC0C" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-C0D" charge="1.10722037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-DC0D" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-H0E" charge="0.13225000" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-H0F" charge="0.13225000" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-H0G" charge="0.13225000" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-H0H" charge="0.13425000" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-H0I" charge="0.13225000" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-H0J" charge="0.13225000" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-H0K" charge="0.13225000" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-H0M" charge="0.13225000" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-H0N" charge="0.13425000" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ANT-H0O" charge="0.13225000" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="ANT-DC00" type2="ANT-C00" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="ANT-DC01" type2="ANT-C01" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="ANT-DC02" type2="ANT-C02" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="ANT-DC03" type2="ANT-C03" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="ANT-DC04" type2="ANT-C04" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="ANT-DC05" type2="ANT-C05" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="ANT-DC06" type2="ANT-C06" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="ANT-DC07" type2="ANT-C07" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="ANT-DC08" type2="ANT-C08" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="ANT-DC09" type2="ANT-C09" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="ANT-DC0A" type2="ANT-C0A" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="ANT-DC0B" type2="ANT-C0B" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="ANT-DC0C" type2="ANT-C0C" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="ANT-DC0D" type2="ANT-C0D" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+ </DrudeForce>
+</ForceField>

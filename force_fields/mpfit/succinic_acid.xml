@@ -1,0 +1,99 @@
+<ForceField>
+<AtomTypes>
+<Type name="SUC-C00" class="C00" element="C" mass="12.011" />
+<Type name="SUC-C01" class="C01" element="C" mass="12.011" />
+<Type name="SUC-O02" class="O02" element="O" mass="15.999" />
+<Type name="SUC-C03" class="C03" element="C" mass="12.011" />
+<Type name="SUC-C04" class="C04" element="C" mass="12.011" />
+<Type name="SUC-O05" class="O05" element="O" mass="15.999" />
+<Type name="SUC-O06" class="O06" element="O" mass="15.999" />
+<Type name="SUC-O07" class="O07" element="O" mass="15.999" />
+<Type name="SUC-H08" class="H08" element="H" mass="1.008" />
+<Type name="SUC-H09" class="H09" element="H" mass="1.008" />
+<Type name="SUC-H0A" class="H0A" element="H" mass="1.008" />
+<Type name="SUC-H0B" class="H0B" element="H" mass="1.008" />
+<Type name="SUC-H0C" class="H0C" element="H" mass="1.008" />
+<Type name="SUC-H0D" class="H0D" element="H" mass="1.008" />
+<Type name="SUC-DC00" class="Sh" mass="0" />
+<Type name="SUC-DC01" class="Sh" mass="0" />
+<Type name="SUC-DO02" class="Sh" mass="0" />
+<Type name="SUC-DC03" class="Sh" mass="0" />
+<Type name="SUC-DC04" class="Sh" mass="0" />
+<Type name="SUC-DO05" class="Sh" mass="0" />
+<Type name="SUC-DO06" class="Sh" mass="0" />
+<Type name="SUC-DO07" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="SUC">
+<Atom name="C00" type="SUC-C00" />
+<Atom name="C01" type="SUC-C01" />
+<Atom name="O02" type="SUC-O02" />
+<Atom name="C03" type="SUC-C03" />
+<Atom name="C04" type="SUC-C04" />
+<Atom name="O05" type="SUC-O05" />
+<Atom name="O06" type="SUC-O06" />
+<Atom name="O07" type="SUC-O07" />
+<Atom name="H08" type="SUC-H08" />
+<Atom name="H09" type="SUC-H09" />
+<Atom name="H0A" type="SUC-H0A" />
+<Atom name="H0B" type="SUC-H0B" />
+<Atom name="H0C" type="SUC-H0C" />
+<Atom name="H0D" type="SUC-H0D" />
+<Atom name="DC00" type="SUC-DC00" />
+<Atom name="DC01" type="SUC-DC01" />
+<Atom name="DO02" type="SUC-DO02" />
+<Atom name="DC03" type="SUC-DC03" />
+<Atom name="DC04" type="SUC-DC04" />
+<Atom name="DO05" type="SUC-DO05" />
+<Atom name="DO06" type="SUC-DO06" />
+<Atom name="DO07" type="SUC-DO07" />
+<Bond from="0" to="1" />
+<Bond from="0" to="3" />
+<Bond from="0" to="9" />
+<Bond from="0" to="10" />
+<Bond from="1" to="2" />
+<Bond from="1" to="7" />
+<Bond from="3" to="4" />
+<Bond from="3" to="11" />
+<Bond from="3" to="12" />
+<Bond from="4" to="5" />
+<Bond from="4" to="6" />
+<Bond from="6" to="13" />
+<Bond from="7" to="8" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="SUC-C00" charge="0.93759527" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-DC00" charge="-1.00397858" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-C01" charge="1.48686874" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-DC01" charge="-0.82627733" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-O02" charge="0.31393014" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-DO02" charge="-0.93632332" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-C03" charge="0.93800320" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-DC03" charge="-1.00397858" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-C04" charge="1.48700985" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-DC04" charge="-0.82627733" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-O05" charge="0.31415271" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-DO05" charge="-0.93632332" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-O06" charge="0.28645059" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-DO06" charge="-0.93632332" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-O07" charge="0.28658192" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-DO07" charge="-0.93632332" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-H08" charge="0.48870888" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-H09" charge="0.08949034" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-H0A" charge="0.09954498" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-H0B" charge="0.09951411" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-H0C" charge="0.08930439" sigma="1.000000" epsilon="0.000000" />
+<Atom type="SUC-H0D" charge="0.48866540" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="SUC-DC00" type2="SUC-C00" charge="-1.00397858" polarizability="0.00149366" thole="1" />
+  <Particle type1="SUC-DC01" type2="SUC-C01" charge="-0.82627733" polarizability="0.00101171" thole="1" />
+  <Particle type1="SUC-DO02" type2="SUC-O02" charge="-0.93632332" polarizability="0.00129914" thole="1" />
+  <Particle type1="SUC-DC03" type2="SUC-C03" charge="-1.00397858" polarizability="0.00149366" thole="1" />
+  <Particle type1="SUC-DC04" type2="SUC-C04" charge="-0.82627733" polarizability="0.00101171" thole="1" />
+  <Particle type1="SUC-DO05" type2="SUC-O05" charge="-0.93632332" polarizability="0.00129914" thole="1" />
+  <Particle type1="SUC-DO06" type2="SUC-O06" charge="-0.93632332" polarizability="0.00129914" thole="1" />
+  <Particle type1="SUC-DO07" type2="SUC-O07" charge="-0.93632332" polarizability="0.00129914" thole="1" />
+ </DrudeForce>
+</ForceField>

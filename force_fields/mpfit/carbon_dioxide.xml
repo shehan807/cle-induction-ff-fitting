@@ -1,0 +1,35 @@
+<ForceField>
+<AtomTypes>
+<Type name="CO2-C00" class="C00" element="C" mass="12.011" />
+<Type name="CO2-O01" class="O01" element="O" mass="15.999" />
+<Type name="CO2-O02" class="O02" element="O" mass="15.999" />
+<Type name="CO2-DC00" class="Sh" mass="0" />
+<Type name="CO2-DO01" class="Sh" mass="0" />
+<Type name="CO2-DO02" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="CO2">
+<Atom name="C00" type="CO2-C00" />
+<Atom name="O01" type="CO2-O01" />
+<Atom name="O02" type="CO2-O02" />
+<Atom name="DC00" type="CO2-DC00" />
+<Atom name="DO01" type="CO2-DO01" />
+<Atom name="DO02" type="CO2-DO02" />
+<Bond from="0" to="1" />
+<Bond from="0" to="2" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="CO2-C00" charge="1.67804800" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CO2-DC00" charge="-0.82627733" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CO2-O01" charge="0.35808704" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CO2-DO01" charge="-0.78369396" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CO2-O02" charge="0.35753019" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CO2-DO02" charge="-0.78369396" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="CO2-DC00" type2="CO2-C00" charge="-0.82627733" polarizability="0.00101171" thole="1" />
+  <Particle type1="CO2-DO01" type2="CO2-O01" charge="-0.78369396" polarizability="0.00091012" thole="1" />
+  <Particle type1="CO2-DO02" type2="CO2-O02" charge="-0.78369396" polarizability="0.00091012" thole="1" />
+ </DrudeForce>
+</ForceField>

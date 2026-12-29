@@ -1,0 +1,87 @@
+<ForceField>
+<AtomTypes>
+<Type name="ECB-O00" class="O00" element="O" mass="15.999" />
+<Type name="ECB-C01" class="C01" element="C" mass="12.011" />
+<Type name="ECB-C02" class="C02" element="C" mass="12.011" />
+<Type name="ECB-N03" class="N03" element="N" mass="14.007" />
+<Type name="ECB-O04" class="O04" element="O" mass="15.999" />
+<Type name="ECB-C05" class="C05" element="C" mass="12.011" />
+<Type name="ECB-H06" class="H06" element="H" mass="1.008" />
+<Type name="ECB-H07" class="H07" element="H" mass="1.008" />
+<Type name="ECB-H08" class="H08" element="H" mass="1.008" />
+<Type name="ECB-H09" class="H09" element="H" mass="1.008" />
+<Type name="ECB-H0A" class="H0A" element="H" mass="1.008" />
+<Type name="ECB-H0B" class="H0B" element="H" mass="1.008" />
+<Type name="ECB-H0C" class="H0C" element="H" mass="1.008" />
+<Type name="ECB-DO00" class="Sh" mass="0" />
+<Type name="ECB-DC01" class="Sh" mass="0" />
+<Type name="ECB-DC02" class="Sh" mass="0" />
+<Type name="ECB-DN03" class="Sh" mass="0" />
+<Type name="ECB-DO04" class="Sh" mass="0" />
+<Type name="ECB-DC05" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="ECB">
+<Atom name="O00" type="ECB-O00" />
+<Atom name="C01" type="ECB-C01" />
+<Atom name="C02" type="ECB-C02" />
+<Atom name="N03" type="ECB-N03" />
+<Atom name="O04" type="ECB-O04" />
+<Atom name="C05" type="ECB-C05" />
+<Atom name="H06" type="ECB-H06" />
+<Atom name="H07" type="ECB-H07" />
+<Atom name="H08" type="ECB-H08" />
+<Atom name="H09" type="ECB-H09" />
+<Atom name="H0A" type="ECB-H0A" />
+<Atom name="H0B" type="ECB-H0B" />
+<Atom name="H0C" type="ECB-H0C" />
+<Atom name="DO00" type="ECB-DO00" />
+<Atom name="DC01" type="ECB-DC01" />
+<Atom name="DC02" type="ECB-DC02" />
+<Atom name="DN03" type="ECB-DN03" />
+<Atom name="DO04" type="ECB-DO04" />
+<Atom name="DC05" type="ECB-DC05" />
+<Bond from="0" to="1" />
+<Bond from="0" to="2" />
+<Bond from="1" to="5" />
+<Bond from="1" to="9" />
+<Bond from="1" to="10" />
+<Bond from="2" to="3" />
+<Bond from="2" to="4" />
+<Bond from="3" to="11" />
+<Bond from="3" to="12" />
+<Bond from="5" to="6" />
+<Bond from="5" to="7" />
+<Bond from="5" to="8" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="ECB-O00" charge="0.28354965" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-DO00" charge="-0.78369396" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-C01" charge="1.06241898" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-DC01" charge="-1.00397858" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-C02" charge="1.34868444" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-DC02" charge="-0.52035239" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-N03" charge="0.45577306" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-DN03" charge="-1.18978467" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-O04" charge="0.27712116" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-DO04" charge="-0.93632332" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-C05" charge="1.10399954" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-DC05" charge="-1.27590473" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-H06" charge="0.04153227" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-H07" charge="0.07683339" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-H08" charge="0.09251996" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-H09" charge="0.13487131" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-H0A" charge="0.12492032" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-H0B" charge="0.35939104" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ECB-H0C" charge="0.34841161" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="ECB-DO00" type2="ECB-O00" charge="-0.78369396" polarizability="0.00091012" thole="1" />
+  <Particle type1="ECB-DC01" type2="ECB-C01" charge="-1.00397858" polarizability="0.00149366" thole="1" />
+  <Particle type1="ECB-DC02" type2="ECB-C02" charge="-0.52035239" polarizability="0.00040123" thole="1" />
+  <Particle type1="ECB-DN03" type2="ECB-N03" charge="-1.18978467" polarizability="0.00209768" thole="1" />
+  <Particle type1="ECB-DO04" type2="ECB-O04" charge="-0.93632332" polarizability="0.00129914" thole="1" />
+  <Particle type1="ECB-DC05" type2="ECB-C05" charge="-1.27590473" polarizability="0.00241235" thole="1" />
+ </DrudeForce>
+</ForceField>

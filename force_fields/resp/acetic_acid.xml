@@ -38,17 +38,17 @@
 </Residues>
 <NonbondedForce coulomb14scale="0.0" lj14scale="0.0">
 
-<Atom type="ACA-C00" charge="1.64235864" sigma="1.000000" epsilon="0.000000" />
-<Atom type="ACA-DC00" charge="-0.85281081" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-C00" charge="1.61582516" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-DC00" charge="-0.82627733" sigma="1.000000" epsilon="0.000000" />
 
-<Atom type="ACA-C01" charge="1.02043145" sigma="1.000000" epsilon="0.000000" />
-<Atom type="ACA-DC01" charge="-1.23623264" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-C01" charge="1.00916919" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-DC01" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
 
-<Atom type="ACA-O02" charge="0.26546232" sigma="1.000000" epsilon="0.000000" />
-<Atom type="ACA-DO02" charge="-0.89726769" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-O02" charge="0.30451795" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-DO02" charge="-0.93632332" sigma="1.000000" epsilon="0.000000" />
 
-<Atom type="ACA-O03" charge="0.26291046" sigma="1.000000" epsilon="0.000000" />
-<Atom type="ACA-DO03" charge="-0.89726769" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-O03" charge="0.30196609" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ACA-DO03" charge="-0.93632332" sigma="1.000000" epsilon="0.000000" />
 <Atom type="ACA-H04" charge="0.08204196" sigma="1.000000" epsilon="0.000000" />
 <Atom type="ACA-H05" charge="0.08204196" sigma="1.000000" epsilon="0.000000" />
 <Atom type="ACA-H06" charge="0.08204196" sigma="1.000000" epsilon="0.000000" />
@@ -56,9 +56,9 @@
 </NonbondedForce>
  <DrudeForce>
 
-  <Particle type1="ACA-DC00" type2="ACA-C00" charge="-0.85281081" polarizability="0.00107773" thole="1" />
-  <Particle type1="ACA-DC01" type2="ACA-C01" charge="-1.23623264" polarizability="0.00226466" thole="1" />
-  <Particle type1="ACA-DO02" type2="ACA-O02" charge="-0.89726769" polarizability="0.00119302" thole="1" />
-  <Particle type1="ACA-DO03" type2="ACA-O03" charge="-0.89726769" polarizability="0.00119302" thole="1" />
+  <Particle type1="ACA-DC00" type2="ACA-C00" charge="-0.82627733" polarizability="0.00101171" thole="1" />
+  <Particle type1="ACA-DC01" type2="ACA-C01" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="ACA-DO02" type2="ACA-O02" charge="-0.93632332" polarizability="0.00129914" thole="1" />
+  <Particle type1="ACA-DO03" type2="ACA-O03" charge="-0.93632332" polarizability="0.00129914" thole="1" />
  </DrudeForce>
 </ForceField>

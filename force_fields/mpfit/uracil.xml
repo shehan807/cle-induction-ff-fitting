@@ -1,0 +1,92 @@
+<ForceField>
+<AtomTypes>
+<Type name="URC-N00" class="N00" element="N" mass="14.007" />
+<Type name="URC-C01" class="C01" element="C" mass="12.011" />
+<Type name="URC-C02" class="C02" element="C" mass="12.011" />
+<Type name="URC-C03" class="C03" element="C" mass="12.011" />
+<Type name="URC-N04" class="N04" element="N" mass="14.007" />
+<Type name="URC-C05" class="C05" element="C" mass="12.011" />
+<Type name="URC-O06" class="O06" element="O" mass="15.999" />
+<Type name="URC-O07" class="O07" element="O" mass="15.999" />
+<Type name="URC-H08" class="H08" element="H" mass="1.008" />
+<Type name="URC-H09" class="H09" element="H" mass="1.008" />
+<Type name="URC-H0A" class="H0A" element="H" mass="1.008" />
+<Type name="URC-H0B" class="H0B" element="H" mass="1.008" />
+<Type name="URC-DN00" class="Sh" mass="0" />
+<Type name="URC-DC01" class="Sh" mass="0" />
+<Type name="URC-DC02" class="Sh" mass="0" />
+<Type name="URC-DC03" class="Sh" mass="0" />
+<Type name="URC-DN04" class="Sh" mass="0" />
+<Type name="URC-DC05" class="Sh" mass="0" />
+<Type name="URC-DO06" class="Sh" mass="0" />
+<Type name="URC-DO07" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="URC">
+<Atom name="N00" type="URC-N00" />
+<Atom name="C01" type="URC-C01" />
+<Atom name="C02" type="URC-C02" />
+<Atom name="C03" type="URC-C03" />
+<Atom name="N04" type="URC-N04" />
+<Atom name="C05" type="URC-C05" />
+<Atom name="O06" type="URC-O06" />
+<Atom name="O07" type="URC-O07" />
+<Atom name="H08" type="URC-H08" />
+<Atom name="H09" type="URC-H09" />
+<Atom name="H0A" type="URC-H0A" />
+<Atom name="H0B" type="URC-H0B" />
+<Atom name="DN00" type="URC-DN00" />
+<Atom name="DC01" type="URC-DC01" />
+<Atom name="DC02" type="URC-DC02" />
+<Atom name="DC03" type="URC-DC03" />
+<Atom name="DN04" type="URC-DN04" />
+<Atom name="DC05" type="URC-DC05" />
+<Atom name="DO06" type="URC-DO06" />
+<Atom name="DO07" type="URC-DO07" />
+<Bond from="0" to="1" />
+<Bond from="0" to="5" />
+<Bond from="0" to="11" />
+<Bond from="1" to="2" />
+<Bond from="1" to="7" />
+<Bond from="2" to="3" />
+<Bond from="2" to="8" />
+<Bond from="3" to="4" />
+<Bond from="3" to="9" />
+<Bond from="4" to="5" />
+<Bond from="4" to="10" />
+<Bond from="5" to="6" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="URC-N00" charge="0.69340039" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-DN00" charge="-1.02463694" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-C01" charge="1.51126867" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-DC01" charge="-1.00397858" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-C02" charge="0.85795811" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-DC02" charge="-1.12242063" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-C03" charge="1.00955232" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-DC03" charge="-1.12242063" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-N04" charge="0.76730714" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-DN04" charge="-1.02463694" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-C05" charge="1.55103805" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-DC05" charge="-1.00397858" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-O06" charge="0.23589481" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-DO06" charge="-0.82412472" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-O07" charge="0.34819991" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-DO07" charge="-0.93632332" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-H08" charge="0.19660155" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-H09" charge="0.21312109" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-H0A" charge="0.32603525" sigma="1.000000" epsilon="0.000000" />
+<Atom type="URC-H0B" charge="0.35213829" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="URC-DN00" type2="URC-N00" charge="-1.02463694" polarizability="0.00155576" thole="1" />
+  <Particle type1="URC-DC01" type2="URC-C01" charge="-1.00397858" polarizability="0.00149366" thole="1" />
+  <Particle type1="URC-DC02" type2="URC-C02" charge="-1.12242063" polarizability="0.00186687" thole="1" />
+  <Particle type1="URC-DC03" type2="URC-C03" charge="-1.12242063" polarizability="0.00186687" thole="1" />
+  <Particle type1="URC-DN04" type2="URC-N04" charge="-1.02463694" polarizability="0.00155576" thole="1" />
+  <Particle type1="URC-DC05" type2="URC-C05" charge="-1.00397858" polarizability="0.00149366" thole="1" />
+  <Particle type1="URC-DO06" type2="URC-O06" charge="-0.82412472" polarizability="0.00100644" thole="1" />
+  <Particle type1="URC-DO07" type2="URC-O07" charge="-0.93632332" polarizability="0.00129914" thole="1" />
+ </DrudeForce>
+</ForceField>

@@ -1,0 +1,158 @@
+<ForceField>
+<AtomTypes>
+<Type name="ADM-C00" class="C00" element="C" mass="12.011" />
+<Type name="ADM-C01" class="C01" element="C" mass="12.011" />
+<Type name="ADM-C02" class="C02" element="C" mass="12.011" />
+<Type name="ADM-C03" class="C03" element="C" mass="12.011" />
+<Type name="ADM-C04" class="C04" element="C" mass="12.011" />
+<Type name="ADM-C05" class="C05" element="C" mass="12.011" />
+<Type name="ADM-C06" class="C06" element="C" mass="12.011" />
+<Type name="ADM-C07" class="C07" element="C" mass="12.011" />
+<Type name="ADM-C08" class="C08" element="C" mass="12.011" />
+<Type name="ADM-C09" class="C09" element="C" mass="12.011" />
+<Type name="ADM-H0A" class="H0A" element="H" mass="1.008" />
+<Type name="ADM-H0B" class="H0B" element="H" mass="1.008" />
+<Type name="ADM-H0C" class="H0C" element="H" mass="1.008" />
+<Type name="ADM-H0D" class="H0D" element="H" mass="1.008" />
+<Type name="ADM-H0E" class="H0E" element="H" mass="1.008" />
+<Type name="ADM-H0F" class="H0F" element="H" mass="1.008" />
+<Type name="ADM-H0G" class="H0G" element="H" mass="1.008" />
+<Type name="ADM-H0H" class="H0H" element="H" mass="1.008" />
+<Type name="ADM-H0I" class="H0I" element="H" mass="1.008" />
+<Type name="ADM-H0J" class="H0J" element="H" mass="1.008" />
+<Type name="ADM-H0K" class="H0K" element="H" mass="1.008" />
+<Type name="ADM-H0M" class="H0M" element="H" mass="1.008" />
+<Type name="ADM-H0N" class="H0N" element="H" mass="1.008" />
+<Type name="ADM-H0O" class="H0O" element="H" mass="1.008" />
+<Type name="ADM-H0P" class="H0P" element="H" mass="1.008" />
+<Type name="ADM-H0Q" class="H0Q" element="H" mass="1.008" />
+<Type name="ADM-DC00" class="Sh" mass="0" />
+<Type name="ADM-DC01" class="Sh" mass="0" />
+<Type name="ADM-DC02" class="Sh" mass="0" />
+<Type name="ADM-DC03" class="Sh" mass="0" />
+<Type name="ADM-DC04" class="Sh" mass="0" />
+<Type name="ADM-DC05" class="Sh" mass="0" />
+<Type name="ADM-DC06" class="Sh" mass="0" />
+<Type name="ADM-DC07" class="Sh" mass="0" />
+<Type name="ADM-DC08" class="Sh" mass="0" />
+<Type name="ADM-DC09" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="ADM">
+<Atom name="C00" type="ADM-C00" />
+<Atom name="C01" type="ADM-C01" />
+<Atom name="C02" type="ADM-C02" />
+<Atom name="C03" type="ADM-C03" />
+<Atom name="C04" type="ADM-C04" />
+<Atom name="C05" type="ADM-C05" />
+<Atom name="C06" type="ADM-C06" />
+<Atom name="C07" type="ADM-C07" />
+<Atom name="C08" type="ADM-C08" />
+<Atom name="C09" type="ADM-C09" />
+<Atom name="H0A" type="ADM-H0A" />
+<Atom name="H0B" type="ADM-H0B" />
+<Atom name="H0C" type="ADM-H0C" />
+<Atom name="H0D" type="ADM-H0D" />
+<Atom name="H0E" type="ADM-H0E" />
+<Atom name="H0F" type="ADM-H0F" />
+<Atom name="H0G" type="ADM-H0G" />
+<Atom name="H0H" type="ADM-H0H" />
+<Atom name="H0I" type="ADM-H0I" />
+<Atom name="H0J" type="ADM-H0J" />
+<Atom name="H0K" type="ADM-H0K" />
+<Atom name="H0M" type="ADM-H0M" />
+<Atom name="H0N" type="ADM-H0N" />
+<Atom name="H0O" type="ADM-H0O" />
+<Atom name="H0P" type="ADM-H0P" />
+<Atom name="H0Q" type="ADM-H0Q" />
+<Atom name="DC00" type="ADM-DC00" />
+<Atom name="DC01" type="ADM-DC01" />
+<Atom name="DC02" type="ADM-DC02" />
+<Atom name="DC03" type="ADM-DC03" />
+<Atom name="DC04" type="ADM-DC04" />
+<Atom name="DC05" type="ADM-DC05" />
+<Atom name="DC06" type="ADM-DC06" />
+<Atom name="DC07" type="ADM-DC07" />
+<Atom name="DC08" type="ADM-DC08" />
+<Atom name="DC09" type="ADM-DC09" />
+<Bond from="0" to="1" />
+<Bond from="0" to="5" />
+<Bond from="0" to="6" />
+<Bond from="0" to="18" />
+<Bond from="1" to="2" />
+<Bond from="1" to="10" />
+<Bond from="1" to="11" />
+<Bond from="2" to="3" />
+<Bond from="2" to="8" />
+<Bond from="2" to="12" />
+<Bond from="3" to="4" />
+<Bond from="3" to="13" />
+<Bond from="3" to="14" />
+<Bond from="4" to="5" />
+<Bond from="4" to="9" />
+<Bond from="4" to="15" />
+<Bond from="5" to="16" />
+<Bond from="5" to="17" />
+<Bond from="6" to="7" />
+<Bond from="6" to="19" />
+<Bond from="6" to="20" />
+<Bond from="7" to="8" />
+<Bond from="7" to="9" />
+<Bond from="7" to="21" />
+<Bond from="8" to="22" />
+<Bond from="8" to="23" />
+<Bond from="9" to="24" />
+<Bond from="9" to="25" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="ADM-C00" charge="0.50060658" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-DC00" charge="-0.52035239" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-C01" charge="1.18215560" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-DC01" charge="-1.27590473" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-C02" charge="0.50032204" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-DC02" charge="-0.52035239" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-C03" charge="1.18273183" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-DC03" charge="-1.27590473" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-C04" charge="0.50095026" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-DC04" charge="-0.52035239" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-C05" charge="1.17271345" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-DC05" charge="-1.27590473" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-C06" charge="1.18223963" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-DC06" charge="-1.27590473" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-C07" charge="0.50057778" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-DC07" charge="-0.52035239" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-C08" charge="1.17209585" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-DC08" charge="-1.27590473" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-C09" charge="1.18215002" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-DC09" charge="-1.27590473" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0A" charge="0.03869513" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0B" charge="0.04688509" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0C" charge="0.03853106" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0D" charge="0.03862385" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0E" charge="0.04658151" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0F" charge="0.03826906" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0G" charge="0.04100061" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0H" charge="0.04119829" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0I" charge="0.03836660" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0J" charge="0.03889934" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0K" charge="0.04664975" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0M" charge="0.03856472" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0N" charge="0.04117137" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0O" charge="0.04133512" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0P" charge="0.04678003" sigma="1.000000" epsilon="0.000000" />
+<Atom type="ADM-H0Q" charge="0.03876221" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="ADM-DC00" type2="ADM-C00" charge="-0.52035239" polarizability="0.00040123" thole="1" />
+  <Particle type1="ADM-DC01" type2="ADM-C01" charge="-1.27590473" polarizability="0.00241235" thole="1" />
+  <Particle type1="ADM-DC02" type2="ADM-C02" charge="-0.52035239" polarizability="0.00040123" thole="1" />
+  <Particle type1="ADM-DC03" type2="ADM-C03" charge="-1.27590473" polarizability="0.00241235" thole="1" />
+  <Particle type1="ADM-DC04" type2="ADM-C04" charge="-0.52035239" polarizability="0.00040123" thole="1" />
+  <Particle type1="ADM-DC05" type2="ADM-C05" charge="-1.27590473" polarizability="0.00241235" thole="1" />
+  <Particle type1="ADM-DC06" type2="ADM-C06" charge="-1.27590473" polarizability="0.00241235" thole="1" />
+  <Particle type1="ADM-DC07" type2="ADM-C07" charge="-0.52035239" polarizability="0.00040123" thole="1" />
+  <Particle type1="ADM-DC08" type2="ADM-C08" charge="-1.27590473" polarizability="0.00241235" thole="1" />
+  <Particle type1="ADM-DC09" type2="ADM-C09" charge="-1.27590473" polarizability="0.00241235" thole="1" />
+ </DrudeForce>
+</ForceField>

@@ -57,26 +57,26 @@
  </Residue>
  </Residues>
  <NonbondedForce coulomb14scale="0" lj14scale="0">
-  <Atom type="IM-N0" charge="0.67831585" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-DN0" charge="-1.00032696" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-N0" charge="0.70262583" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-DN0" charge="-1.02463694" sigma="1.00000" epsilon="0.00000" />
   <Atom type="IM-H0" charge="0.29958889" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-N00" charge="0.33321585" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-DN00" charge="-1.00032696" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-C1" charge="1.61852152" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-DC1" charge="-1.23623264" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-N00" charge="0.35752583" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-DN00" charge="-1.02463694" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-C1" charge="1.50470952" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-DC1" charge="-1.12242063" sigma="1.00000" epsilon="0.00000" />
   <Atom type="IM-H1" charge="0.05998889" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-C2" charge="0.97452152" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-DC2" charge="-1.23623264" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-C2" charge="1.06985090" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-DC2" charge="-1.33156202" sigma="1.00000" epsilon="0.00000" />
   <Atom type="IM-H2" charge="0.17588889" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-C21" charge="1.52732152" sigma="1.00000" epsilon="0.00000" />
-  <Atom type="IM-DC21" charge="-1.23623264" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-C21" charge="1.41350952" sigma="1.00000" epsilon="0.00000" />
+  <Atom type="IM-DC21" charge="-1.12242063" sigma="1.00000" epsilon="0.00000" />
   <Atom type="IM-H21" charge="0.04198889" sigma="1.00000" epsilon="0.00000" />
  </NonbondedForce>
  <DrudeForce>
-  <Particle type1="IM-DC21" type2="IM-C21" charge="-1.23623264" polarizability="0.00226466" thole="1" />
-  <Particle type1="IM-DN0" type2="IM-N0" charge="-1.00032696" polarizability="0.00148282" thole="1" />
-  <Particle type1="IM-DC1" type2="IM-C1" charge="-1.23623264" polarizability="0.00226466" thole="1" />
-  <Particle type1="IM-DC2" type2="IM-C2" charge="-1.23623264" polarizability="0.00226466" thole="1" />
-  <Particle type1="IM-DN00" type2="IM-N00" charge="-1.00032696" polarizability="0.00148282" thole="1" />
+  <Particle type1="IM-DC21" type2="IM-C21" charge="-1.12242063" polarizability="0.00186687" thole="1" />
+  <Particle type1="IM-DN0" type2="IM-N0" charge="-1.02463694" polarizability="0.00155576" thole="1" />
+  <Particle type1="IM-DC1" type2="IM-C1" charge="-1.12242063" polarizability="0.00186687" thole="1" />
+  <Particle type1="IM-DC2" type2="IM-C2" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="IM-DN00" type2="IM-N00" charge="-1.02463694" polarizability="0.00155576" thole="1" />
  </DrudeForce>
 </ForceField>

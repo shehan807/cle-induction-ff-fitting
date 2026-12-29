@@ -43,26 +43,26 @@
 </Residue>
 </Residues>
 <NonbondedForce coulomb14scale="0" lj14scale="0">
-<Atom type="PYR-N00" charge="0.58025665" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-DN00" charge="-1.00032696" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-N01" charge="0.80840904" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-DN01" charge="-1.00032696" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-C02" charge="1.28467101" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-DC02" charge="-1.08799737" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-C03" charge="0.69402725" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-DC03" charge="-1.08799737" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-C04" charge="1.24555922" sigma="1.000000" epsilon="0.000000" />
-<Atom type="PYR-DC04" charge="-1.23623264" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-N00" charge="0.60456662" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-DN00" charge="-1.02463694" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-N01" charge="0.83271901" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-DN01" charge="-1.02463694" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-C02" charge="1.31909427" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-DC02" charge="-1.12242063" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-C03" charge="0.72845051" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-DC03" charge="-1.12242063" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-C04" charge="1.13174722" sigma="1.000000" epsilon="0.000000" />
+<Atom type="PYR-DC04" charge="-1.12242063" sigma="1.000000" epsilon="0.000000" />
 <Atom type="PYR-H05" charge="0.19117243" sigma="1.000000" epsilon="0.000000" />
 <Atom type="PYR-H06" charge="0.14770351" sigma="1.000000" epsilon="0.000000" />
 <Atom type="PYR-H07" charge="0.35245148" sigma="1.000000" epsilon="0.000000" />
 <Atom type="PYR-H08" charge="0.10863029" sigma="1.000000" epsilon="0.000000" />
 </NonbondedForce>
  <DrudeForce>
-  <Particle type1="PYR-DN00" type2="PYR-N00" charge="-1.00032696" polarizability="0.00148282" thole="1" />
-  <Particle type1="PYR-DN01" type2="PYR-N01" charge="-1.00032696" polarizability="0.00148282" thole="1" />
-  <Particle type1="PYR-DC02" type2="PYR-C02" charge="-1.08799737" polarizability="0.00175412" thole="1" />
-  <Particle type1="PYR-DC03" type2="PYR-C03" charge="-1.08799737" polarizability="0.00175412" thole="1" />
-  <Particle type1="PYR-DC04" type2="PYR-C04" charge="-1.23623264" polarizability="0.00226466" thole="1" />
+  <Particle type1="PYR-DN00" type2="PYR-N00" charge="-1.02463694" polarizability="0.00155576" thole="1" />
+  <Particle type1="PYR-DN01" type2="PYR-N01" charge="-1.02463694" polarizability="0.00155576" thole="1" />
+  <Particle type1="PYR-DC02" type2="PYR-C02" charge="-1.12242063" polarizability="0.00186687" thole="1" />
+  <Particle type1="PYR-DC03" type2="PYR-C03" charge="-1.12242063" polarizability="0.00186687" thole="1" />
+  <Particle type1="PYR-DC04" type2="PYR-C04" charge="-1.12242063" polarizability="0.00186687" thole="1" />
  </DrudeForce>
 </ForceField>

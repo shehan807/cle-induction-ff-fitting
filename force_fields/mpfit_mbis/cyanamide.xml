@@ -1,0 +1,43 @@
+<ForceField>
+<AtomTypes>
+<Type name="CYA-C00" class="C00" element="C" mass="12.011" />
+<Type name="CYA-N01" class="N01" element="N" mass="14.007" />
+<Type name="CYA-N02" class="N02" element="N" mass="14.007" />
+<Type name="CYA-H03" class="H03" element="H" mass="1.008" />
+<Type name="CYA-H04" class="H04" element="H" mass="1.008" />
+<Type name="CYA-DC00" class="Sh" mass="0" />
+<Type name="CYA-DN01" class="Sh" mass="0" />
+<Type name="CYA-DN02" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="CYA">
+<Atom name="C00" type="CYA-C00" />
+<Atom name="N01" type="CYA-N01" />
+<Atom name="N02" type="CYA-N02" />
+<Atom name="H03" type="CYA-H03" />
+<Atom name="H04" type="CYA-H04" />
+<Atom name="DC00" type="CYA-DC00" />
+<Atom name="DN01" type="CYA-DN01" />
+<Atom name="DN02" type="CYA-DN02" />
+<Bond from="0" to="1" />
+<Bond from="0" to="2" />
+<Bond from="1" to="3" />
+<Bond from="1" to="4" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="CYA-C00" charge="1.43505556" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CYA-DC00" charge="-0.82627733" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CYA-N01" charge="0.15929815" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CYA-DN01" charge="-1.02463694" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CYA-N02" charge="0.44774913" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CYA-DN02" charge="-1.02463694" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CYA-H03" charge="0.42560061" sigma="1.000000" epsilon="0.000000" />
+<Atom type="CYA-H04" charge="0.40784768" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="CYA-DC00" type2="CYA-C00" charge="-0.82627733" polarizability="0.00101171" thole="1" />
+  <Particle type1="CYA-DN01" type2="CYA-N01" charge="-1.02463694" polarizability="0.00155576" thole="1" />
+  <Particle type1="CYA-DN02" type2="CYA-N02" charge="-1.02463694" polarizability="0.00155576" thole="1" />
+ </DrudeForce>
+</ForceField>

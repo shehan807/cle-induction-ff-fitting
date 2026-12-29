@@ -1,0 +1,142 @@
+<ForceField>
+<AtomTypes>
+<Type name="HXM-N00" class="N00" element="N" mass="14.007" />
+<Type name="HXM-C01" class="C01" element="C" mass="12.011" />
+<Type name="HXM-C02" class="C02" element="C" mass="12.011" />
+<Type name="HXM-N03" class="N03" element="N" mass="14.007" />
+<Type name="HXM-C04" class="C04" element="C" mass="12.011" />
+<Type name="HXM-N05" class="N05" element="N" mass="14.007" />
+<Type name="HXM-C06" class="C06" element="C" mass="12.011" />
+<Type name="HXM-C07" class="C07" element="C" mass="12.011" />
+<Type name="HXM-C08" class="C08" element="C" mass="12.011" />
+<Type name="HXM-N09" class="N09" element="N" mass="14.007" />
+<Type name="HXM-H0A" class="H0A" element="H" mass="1.008" />
+<Type name="HXM-H0B" class="H0B" element="H" mass="1.008" />
+<Type name="HXM-H0C" class="H0C" element="H" mass="1.008" />
+<Type name="HXM-H0D" class="H0D" element="H" mass="1.008" />
+<Type name="HXM-H0E" class="H0E" element="H" mass="1.008" />
+<Type name="HXM-H0F" class="H0F" element="H" mass="1.008" />
+<Type name="HXM-H0G" class="H0G" element="H" mass="1.008" />
+<Type name="HXM-H0H" class="H0H" element="H" mass="1.008" />
+<Type name="HXM-H0I" class="H0I" element="H" mass="1.008" />
+<Type name="HXM-H0J" class="H0J" element="H" mass="1.008" />
+<Type name="HXM-H0K" class="H0K" element="H" mass="1.008" />
+<Type name="HXM-H0M" class="H0M" element="H" mass="1.008" />
+<Type name="HXM-DN00" class="Sh" mass="0" />
+<Type name="HXM-DC01" class="Sh" mass="0" />
+<Type name="HXM-DC02" class="Sh" mass="0" />
+<Type name="HXM-DN03" class="Sh" mass="0" />
+<Type name="HXM-DC04" class="Sh" mass="0" />
+<Type name="HXM-DN05" class="Sh" mass="0" />
+<Type name="HXM-DC06" class="Sh" mass="0" />
+<Type name="HXM-DC07" class="Sh" mass="0" />
+<Type name="HXM-DC08" class="Sh" mass="0" />
+<Type name="HXM-DN09" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="HXM">
+<Atom name="N00" type="HXM-N00" />
+<Atom name="C01" type="HXM-C01" />
+<Atom name="C02" type="HXM-C02" />
+<Atom name="N03" type="HXM-N03" />
+<Atom name="C04" type="HXM-C04" />
+<Atom name="N05" type="HXM-N05" />
+<Atom name="C06" type="HXM-C06" />
+<Atom name="C07" type="HXM-C07" />
+<Atom name="C08" type="HXM-C08" />
+<Atom name="N09" type="HXM-N09" />
+<Atom name="H0A" type="HXM-H0A" />
+<Atom name="H0B" type="HXM-H0B" />
+<Atom name="H0C" type="HXM-H0C" />
+<Atom name="H0D" type="HXM-H0D" />
+<Atom name="H0E" type="HXM-H0E" />
+<Atom name="H0F" type="HXM-H0F" />
+<Atom name="H0G" type="HXM-H0G" />
+<Atom name="H0H" type="HXM-H0H" />
+<Atom name="H0I" type="HXM-H0I" />
+<Atom name="H0J" type="HXM-H0J" />
+<Atom name="H0K" type="HXM-H0K" />
+<Atom name="H0M" type="HXM-H0M" />
+<Atom name="DN00" type="HXM-DN00" />
+<Atom name="DC01" type="HXM-DC01" />
+<Atom name="DC02" type="HXM-DC02" />
+<Atom name="DN03" type="HXM-DN03" />
+<Atom name="DC04" type="HXM-DC04" />
+<Atom name="DN05" type="HXM-DN05" />
+<Atom name="DC06" type="HXM-DC06" />
+<Atom name="DC07" type="HXM-DC07" />
+<Atom name="DC08" type="HXM-DC08" />
+<Atom name="DN09" type="HXM-DN09" />
+<Bond from="0" to="1" />
+<Bond from="0" to="2" />
+<Bond from="0" to="7" />
+<Bond from="1" to="9" />
+<Bond from="1" to="12" />
+<Bond from="1" to="13" />
+<Bond from="2" to="3" />
+<Bond from="2" to="14" />
+<Bond from="2" to="15" />
+<Bond from="3" to="4" />
+<Bond from="3" to="8" />
+<Bond from="4" to="5" />
+<Bond from="4" to="16" />
+<Bond from="4" to="17" />
+<Bond from="5" to="6" />
+<Bond from="5" to="7" />
+<Bond from="6" to="9" />
+<Bond from="6" to="18" />
+<Bond from="6" to="19" />
+<Bond from="7" to="20" />
+<Bond from="7" to="21" />
+<Bond from="8" to="9" />
+<Bond from="8" to="10" />
+<Bond from="8" to="11" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="HXM-N00" charge="-0.68453154" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-DN00" charge="-0.02597755" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-C01" charge="1.64765292" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-DC01" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-C02" charge="1.64765292" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-DC02" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-N03" charge="-0.68453154" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-DN03" charge="-0.02597755" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-C04" charge="1.64765292" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-DC04" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-N05" charge="-0.68453154" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-DN05" charge="-0.02597755" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-C06" charge="1.64765292" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-DC06" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-C07" charge="1.64765292" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-DC07" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-C08" charge="1.64765292" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-DC08" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-N09" charge="-0.68453154" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-DN09" charge="-0.02597755" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0A" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0B" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0C" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0D" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0E" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0F" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0G" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0H" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0I" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0J" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0K" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+<Atom type="HXM-H0M" charge="0.07879091" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="HXM-DN00" type2="HXM-N00" charge="-0.02597755" polarizability="0.00000100" thole="1" />
+  <Particle type1="HXM-DC01" type2="HXM-C01" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="HXM-DC02" type2="HXM-C02" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="HXM-DN03" type2="HXM-N03" charge="-0.02597755" polarizability="0.00000100" thole="1" />
+  <Particle type1="HXM-DC04" type2="HXM-C04" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="HXM-DN05" type2="HXM-N05" charge="-0.02597755" polarizability="0.00000100" thole="1" />
+  <Particle type1="HXM-DC06" type2="HXM-C06" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="HXM-DC07" type2="HXM-C07" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="HXM-DC08" type2="HXM-C08" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="HXM-DN09" type2="HXM-N09" charge="-0.02597755" polarizability="0.00000100" thole="1" />
+ </DrudeForce>
+</ForceField>

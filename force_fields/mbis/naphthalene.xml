@@ -1,0 +1,125 @@
+<ForceField>
+<AtomTypes>
+<Type name="NAP-C00" class="C00" element="C" mass="12.011" />
+<Type name="NAP-C01" class="C01" element="C" mass="12.011" />
+<Type name="NAP-C02" class="C02" element="C" mass="12.011" />
+<Type name="NAP-C03" class="C03" element="C" mass="12.011" />
+<Type name="NAP-C04" class="C04" element="C" mass="12.011" />
+<Type name="NAP-C05" class="C05" element="C" mass="12.011" />
+<Type name="NAP-C06" class="C06" element="C" mass="12.011" />
+<Type name="NAP-C07" class="C07" element="C" mass="12.011" />
+<Type name="NAP-C08" class="C08" element="C" mass="12.011" />
+<Type name="NAP-C09" class="C09" element="C" mass="12.011" />
+<Type name="NAP-H0A" class="H0A" element="H" mass="1.008" />
+<Type name="NAP-H0B" class="H0B" element="H" mass="1.008" />
+<Type name="NAP-H0C" class="H0C" element="H" mass="1.008" />
+<Type name="NAP-H0D" class="H0D" element="H" mass="1.008" />
+<Type name="NAP-H0E" class="H0E" element="H" mass="1.008" />
+<Type name="NAP-H0F" class="H0F" element="H" mass="1.008" />
+<Type name="NAP-H0G" class="H0G" element="H" mass="1.008" />
+<Type name="NAP-H0H" class="H0H" element="H" mass="1.008" />
+<Type name="NAP-DC00" class="Sh" mass="0" />
+<Type name="NAP-DC01" class="Sh" mass="0" />
+<Type name="NAP-DC02" class="Sh" mass="0" />
+<Type name="NAP-DC03" class="Sh" mass="0" />
+<Type name="NAP-DC04" class="Sh" mass="0" />
+<Type name="NAP-DC05" class="Sh" mass="0" />
+<Type name="NAP-DC06" class="Sh" mass="0" />
+<Type name="NAP-DC07" class="Sh" mass="0" />
+<Type name="NAP-DC08" class="Sh" mass="0" />
+<Type name="NAP-DC09" class="Sh" mass="0" />
+</AtomTypes>
+<Residues>
+<Residue name="NAP">
+<Atom name="C00" type="NAP-C00" />
+<Atom name="C01" type="NAP-C01" />
+<Atom name="C02" type="NAP-C02" />
+<Atom name="C03" type="NAP-C03" />
+<Atom name="C04" type="NAP-C04" />
+<Atom name="C05" type="NAP-C05" />
+<Atom name="C06" type="NAP-C06" />
+<Atom name="C07" type="NAP-C07" />
+<Atom name="C08" type="NAP-C08" />
+<Atom name="C09" type="NAP-C09" />
+<Atom name="H0A" type="NAP-H0A" />
+<Atom name="H0B" type="NAP-H0B" />
+<Atom name="H0C" type="NAP-H0C" />
+<Atom name="H0D" type="NAP-H0D" />
+<Atom name="H0E" type="NAP-H0E" />
+<Atom name="H0F" type="NAP-H0F" />
+<Atom name="H0G" type="NAP-H0G" />
+<Atom name="H0H" type="NAP-H0H" />
+<Atom name="DC00" type="NAP-DC00" />
+<Atom name="DC01" type="NAP-DC01" />
+<Atom name="DC02" type="NAP-DC02" />
+<Atom name="DC03" type="NAP-DC03" />
+<Atom name="DC04" type="NAP-DC04" />
+<Atom name="DC05" type="NAP-DC05" />
+<Atom name="DC06" type="NAP-DC06" />
+<Atom name="DC07" type="NAP-DC07" />
+<Atom name="DC08" type="NAP-DC08" />
+<Atom name="DC09" type="NAP-DC09" />
+<Bond from="0" to="1" />
+<Bond from="0" to="5" />
+<Bond from="0" to="6" />
+<Bond from="1" to="2" />
+<Bond from="1" to="9" />
+<Bond from="2" to="3" />
+<Bond from="2" to="13" />
+<Bond from="3" to="4" />
+<Bond from="3" to="14" />
+<Bond from="4" to="5" />
+<Bond from="4" to="15" />
+<Bond from="5" to="16" />
+<Bond from="6" to="7" />
+<Bond from="6" to="17" />
+<Bond from="7" to="8" />
+<Bond from="7" to="10" />
+<Bond from="8" to="9" />
+<Bond from="8" to="11" />
+<Bond from="9" to="12" />
+</Residue>
+</Residues>
+<NonbondedForce coulomb14scale="0" lj14scale="0">
+<Atom type="NAP-C00" charge="1.38750939" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-DC00" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-C01" charge="1.38801475" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-DC01" charge="-1.33156202" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-C02" charge="1.05377823" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-DC02" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-C03" charge="1.07156680" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-DC03" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-C04" charge="1.07542741" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-DC04" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-C05" charge="1.05629313" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-DC05" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-C06" charge="1.05359534" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-DC06" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-C07" charge="1.07159865" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-DC07" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-C08" charge="1.07539055" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-DC08" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-C09" charge="1.05614830" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-DC09" charge="-1.22497037" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-H0A" charge="0.14353182" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-H0B" charge="0.14449680" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-H0C" charge="0.14907819" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-H0D" charge="0.14973390" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-H0E" charge="0.14329407" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-H0F" charge="0.14459579" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-H0G" charge="0.14902621" sigma="1.000000" epsilon="0.000000" />
+<Atom type="NAP-H0H" charge="0.14980195" sigma="1.000000" epsilon="0.000000" />
+</NonbondedForce>
+ <DrudeForce>
+  <Particle type1="NAP-DC00" type2="NAP-C00" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="NAP-DC01" type2="NAP-C01" charge="-1.33156202" polarizability="0.00262740" thole="1" />
+  <Particle type1="NAP-DC02" type2="NAP-C02" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="NAP-DC03" type2="NAP-C03" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="NAP-DC04" type2="NAP-C04" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="NAP-DC05" type2="NAP-C05" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="NAP-DC06" type2="NAP-C06" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="NAP-DC07" type2="NAP-C07" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="NAP-DC08" type2="NAP-C08" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+  <Particle type1="NAP-DC09" type2="NAP-C09" charge="-1.22497037" polarizability="0.00222359" thole="1" />
+ </DrudeForce>
+</ForceField>
