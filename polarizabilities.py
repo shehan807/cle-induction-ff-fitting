@@ -38,8 +38,6 @@ P2P = HERE / "p2p"
 MOLECULES = ["formamide", "acetic_acid", "imidazole", "pyrazole"]   # same order as p2p_responses.py
 X23 = sorted(p.stem for p in (HERE / "geometries").glob("*.pdb"))   # all 23 molecules
 SCHEME = "sapt2013"          # or "unconstrained", "element"
-LAMBDA = 0.10                # family.py: two atoms share a type only if no molecule's fit error rises more than 10%
-COVALENT_RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "O": 0.66}   # angstrom; Cordero et al. 2008
 K = 0.1                      # Drude spring constant (au). Ref: legacy_fortran/variable.f90:14
 THOLE = 2.0                  # Thole damping parameter. Ref: legacy_fortran/variable.f90:15
 MIX = 0.5                    # each relaxation step moves the Drudes half the way; the Fortran's 0.1 (Ref:
@@ -201,13 +199,6 @@ def sapt2013_types(data):
             else:
                 types[(m, lab)] = f"{el}: {m} {lab}"
     return types
-
-
-def combine(types, t1, t2):
-    """`types` with t1 and t2 made one type, and its name (element and the atoms in it)."""
-    members = sorted(atom for atom, t in types.items() if t in (t1, t2))
-    new = t1.split(":")[0] + ": " + ", ".join(f"{m} {lab}" for m, lab in members)
-    return {atom: new if t in (t1, t2) else t for atom, t in types.items()}, new
 
 
 def one_type_per_atom(data):
