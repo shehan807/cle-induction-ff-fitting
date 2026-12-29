@@ -1,12 +1,11 @@
 """The polarizability fit of polarizabilities.py with exact gradients, for the family scheme's search.
 
-Same physics as polarizabilities.py (rms_error, relax_drudes, field_on_drudes, thole); three of its
-functions have exact versions here:
+Same physics as polarizabilities.py (rms_error, relax_drudes, field_on_drudes, thole); two of its
+functions have exact versions here, and one is new:
   ln_rms     one molecule's ln RMS, computed in JAX
   fit        same arguments and return value; L-BFGS-B over ln alpha with exact gradients
              (polarizabilities.py uses forward finite differences, step 1e-4)
-  curvature  same return value; the Hessian of ln RMS in ln alpha is exact (polarizabilities.py uses
-             central differences with step 0.05)
+  curvature  the exact Hessian of one molecule's ln RMS in ln alpha, for family.py's quadratic models
 family.py searches for its atom types with these; the final values are fitted by polarizabilities.py.
 
 Physics: heavy atoms carry a Drude charge q = -sqrt(alpha K) on a spring K = 0.1 au, hydrogens none
@@ -297,12 +296,12 @@ def fit(types, names, data, start, h=None, frozen=None, fallbacks=True):
     return {m: v for m, (v, _) in zip(names, _evaluate(jobs(res.x), data, frozen))}, dict(zip(keys, np.exp(res.x)))
 
 
-def curvature(name, alpha_of, data, h=None):
-    """polarizabilities.curvature with the exact Hessian: (labels, ln alpha, ln RMS, Hessian in ln alpha).
-    `h` (the finite-difference step) is accepted and unused."""
+def curvature(name, alpha_of, data):
+    """Quadratic model of one molecule's ln RMS around its own best fit (alpha_of: label -> alpha there):
+    (labels, ln alpha, ln RMS, exact Hessian in ln alpha)."""
     labels = list(alpha_of)
     on, ln_alpha, arrays = _polarizable(name, alpha_of, data)
     assert sorted(on) == sorted(labels), "curvature: every label needs alpha > 0"
-    order = [on.index(lab) for lab in labels]          # the order of alpha_of, as in polarizabilities.py
+    order = [on.index(lab) for lab in labels]          # the order of alpha_of
     hess = np.asarray(_hessian(ln_alpha, *arrays))[np.ix_(order, order)]
     return labels, np.asarray(ln_alpha)[order], float(_ln_rms_of_ln_alpha(ln_alpha, *arrays)), hess

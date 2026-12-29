@@ -6,8 +6,8 @@ values stay fixed. For each family:
   2. around that fit, a quadratic model of each molecule's error ranks trial changes cheaply
   3. a group of symmetry-equivalent atoms may take a library type of its element; kept if the molecule's
      error rises less than LAMBDA (10%)
-  4. the atoms left combine by the 10% rule of polarizabilities.transferability_types, the atoms of step 3
-     held at their library values
+  4. the atoms left combine in pairs of types of the same element, by the same 10% rule, the atoms of
+     step 3 held at their library values
 The search fits with exact gradients (polarizabilities_jax.py). The final values are then fitted on the
 types found by polarizabilities.fit, as for every scheme in polarizabilities.py, from four starts (final_fit).
 
@@ -60,7 +60,7 @@ def family_order(families):
 
 
 def symmetry_groups(labels, elements, xyz):
-    """Groups of heavy atoms the bond graph cannot tell apart (bonded as in polarizabilities.environment)."""
+    """Groups of heavy atoms the bond graph cannot tell apart. Bonded = closer than 1.2x the summed covalent radii."""
     r = np.array([P.COVALENT_RADII[e] for e in elements]) * P.ANG_TO_BOHR
     bonded = np.linalg.norm(xyz[:, None] - xyz[None], axis=-1) < 1.2 * (r[:, None] + r)
     g = nx.Graph()
@@ -75,8 +75,9 @@ def symmetry_groups(labels, elements, xyz):
 
 
 def predict_frozen(atom_types, frozen_alpha, names, model):
-    """polarizabilities.predict with the atoms in `frozen_alpha` (atom -> alpha) kept at those values:
-    summed ln RMS of `names` from the quadratic models, and the best alpha per atom type."""
+    """Summed ln RMS of `names` from the quadratic models, with the atoms in `frozen_alpha` (atom -> alpha)
+    kept at those values, and the best alpha per atom type. The minimum of a sum of quadratics is one
+    linear solve."""
     names = sorted(names)
     keys = sorted({t for (m, _), t in atom_types.items() if m in names})
     a, b, parts = np.zeros((len(keys), len(keys))), np.zeros(len(keys)), {}
@@ -207,8 +208,8 @@ def inherit_atom_types(atom_types, alpha, now, model, data, library, current, me
 
 
 def combine_atom_types(atom_types, alpha, now, model, data, inherited_types, library, current, merged):
-    """Step 4: the merging of polarizabilities.transferability_types, the inherited atoms kept at their
-    library values. Returns (atom types of the free atoms, their alphas, {molecule: ln RMS})."""
+    """Step 4: pairs of types of the same element combine while one passes the 10% rule, the inherited
+    atoms kept at their library values. Returns (atom types of the free atoms, their alphas, {molecule: ln RMS})."""
     frozen_alpha, tried = {atom: library[t] for atom, t in inherited_types.items()}, set()
     while True:
         candidates = []
