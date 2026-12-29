@@ -19,6 +19,7 @@ Env: environment.yml.  Run: python family.py   (search ~1.5 h on 24 cores, then 
 import itertools
 import os
 from collections import namedtuple
+from dataclasses import dataclass, field
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
@@ -50,6 +51,18 @@ ZERO = 0.01          # bohr^3: a value below this may be stuck at zero, which a 
 #   names           the molecules to refit
 #   start           alpha per new type at the minimum of the quadratic models: the refit starts there
 Change = namedtuple("Change", "estimated_rise key label atom_types assigned names start")
+
+
+@dataclass
+class FamilySearch:
+    """What the steps of one family share."""
+    data: dict       # molecule -> (labels, elements, xyz, grid, response), the family's molecules only
+    library: dict    # library type -> alpha, held fixed
+    model: dict      # molecule -> quadratic model: (labels, ln alpha at its own fit, ln RMSE there, H_ij)
+    ln_rmse: dict    # molecule -> ln RMSE now, the "before" of the next change (Equation S4)
+    # for the retries of fit_or_restart only:
+    last_fitted: dict = field(default_factory=dict)   # atom type -> alpha of its last trial fit
+    merged_from: dict = field(default_factory=dict)   # merged type -> the two types it was made from
 
 
 def can_share_type(type_1, type_2):
@@ -130,13 +143,12 @@ def merge(atom_types, t1, t2):
     return {atom: new if t in (t1, t2) else t for atom, t in atom_types.items()}, new
 
 
-def current_value(t, current, merged, default):
-    """Atom type t's last fitted alpha (`current`), else the mean of the two it was merged from (`merged`),
-    else `default`."""
-    if t in current:
-        return current[t]
-    if t in merged and all(p in current for p in merged[t]):
-        return np.mean([current[p] for p in merged[t]])
+def current_value(search, t, default):
+    """Atom type t's last fitted alpha, else the mean of those of the two it was merged from, else `default`."""
+    if t in search.last_fitted:
+        return search.last_fitted[t]
+    if t in search.merged_from and all(p in search.last_fitted for p in search.merged_from[t]):
+        return np.mean([search.last_fitted[p] for p in search.merged_from[t]])
     return default
 
 
@@ -158,24 +170,25 @@ def lift_zeros(fit, start, loss, alpha):
     return (again, a) if lower else (loss, alpha)
 
 
-def fit_or_restart(atom_types, names, data, start, fixed_alpha, current, merged):
+def fit_or_restart(search, atom_types, names, start, fixed_alpha):
     """Fit `names`. A start from the quadratic models can be absurd (1e61 A^3 for one 1,4-cyclohexanedione
     merge: an atom at zero makes its molecule's quadratic model meaningless), so a start outside 0.1-40 A^3
-    is replaced by the current value (`current`: atom type -> last fitted alpha; `merged`: atom type -> the
-    two it was merged from) if that is inside, else by START. If the fit fails, restart once from the
-    current values, then fall back to polarizabilities_jax's fallbacks. Last, lift_zeros."""
+    is replaced by the current value (current_value) if that is inside, else by START. If the fit fails,
+    restart once from the current values, then fall back to polarizabilities_jax's fallbacks. Last,
+    lift_zeros."""
+    data = search.data
     sensible = lambda a: 0.1 <= a * P.BOHR3_TO_A3 <= 40
     out = [t for t, a in start.items() if not sensible(a)]
     if out:
         print(f"  start outside 0.1-40 A^3 for {len(out)} atom types; replaced by current values or START", flush=True)
     start = dict(start)
     for t in out:
-        value = current_value(t, current, merged, P.START[t[0]])
+        value = current_value(search, t, P.START[t[0]])
         start[t] = value if sensible(value) else P.START[t[0]]
     try:
         loss, alpha = J.fit(atom_types, names, data, start, frozen=fixed_alpha, fallbacks=False)
     except AssertionError as e:
-        again = {t: current_value(t, current, merged, start[t])
+        again = {t: current_value(search, t, start[t])
                  for t in sorted({t for (m, _), t in atom_types.items() if m in names})}
         print(f"fit: {e}; restarting from current values", flush=True)
         try:
@@ -185,39 +198,39 @@ def fit_or_restart(atom_types, names, data, start, fixed_alpha, current, merged)
             loss, alpha = J.fit(atom_types, names, data, start, frozen=fixed_alpha)
     loss, alpha = lift_zeros(lambda s: J.fit(atom_types, names, data, s, frozen=fixed_alpha, fallbacks=False),
                              start, loss, alpha)
-    current.update(alpha)
+    search.last_fitted.update(alpha)
     return loss, alpha
 
 
-def first_kept_change(changes, tried, ln_rmse, model, data, library, current, merged, words):
+def first_kept_change(search, changes, tried, words):
     """S1 lines 8-9: refit the changes from the smallest estimated rise up and return the first that raises
     no molecule's RMSE by more than LAMBDA (Equation S4), as (change, ln RMSE, alpha), or None.
     A change with an estimated rise above 1.5 ln(1 + LAMBDA) is skipped without a refit, unless one of its
     molecules has an atom near zero in its own fit (step 1): its quadratic model, and so the estimate, then
-    means nothing. `ln_rmse`: each molecule's ln RMSE before the change. `words`: what to print if kept, if not."""
+    means nothing. `tried`: what was refit, updated here. `words`: what to print if kept, if not."""
     limit = np.log1p(LAMBDA)                         # LAMBDA as a rise in ln RMSE
     for c in sorted(changes, key=lambda c: c.estimated_rise):
-        has_atom_near_zero = min(model[m][1].min() for m in c.names) < np.log(ZERO)
+        has_atom_near_zero = min(search.model[m][1].min() for m in c.names) < np.log(ZERO)
         if c.estimated_rise > 1.5 * limit and not has_atom_near_zero:
             continue                                 # estimates are good to about limit / 2
         tried.add(c.key)
-        fixed_alpha = {atom: library[t] for atom, t in c.assigned.items()}
-        loss, alpha = fit_or_restart(c.atom_types, c.names, data, c.start, fixed_alpha, current, merged)
-        rise = max(loss[m] - ln_rmse[m] for m in c.names)
+        fixed_alpha = {atom: search.library[t] for atom, t in c.assigned.items()}
+        loss, alpha = fit_or_restart(search, c.atom_types, c.names, c.start, fixed_alpha)
+        rise = max(loss[m] - search.ln_rmse[m] for m in c.names)
         print(f"{words[0] if rise < limit else words[1]}  error {100 * np.expm1(rise):+6.2f}%  {c.label}", flush=True)
         if rise < limit:
             return c, loss, alpha
     return None
 
 
-def assign_library_types(atom_types, alpha, ln_rmse, model, data, library, current, merged):
+def assign_library_types(search, atom_types, alpha):
     """Step 3 (S1 line 6, first part): atoms take a library type, whose alpha stays fixed. Symmetry-equivalent
     atoms are assigned together. Molecule by molecule: library values do not move, so the molecules are
-    independent. Returns (new types of the atoms not assigned, their alphas, atom -> library type,
-    {molecule: ln RMSE})."""
+    independent. Returns (new types of the atoms not assigned, their alphas, atom -> library type)."""
+    library, model = search.library, search.model
     assigned = {}
-    for m in sorted(data):
-        labels, elements, xyz, *_ = data[m]
+    for m in sorted(search.data):
+        labels, elements, xyz, *_ = search.data[m]
         groups, tried = symmetry_groups(labels, elements, xyz), set()
         while True:                                  # S1 line 7: while untried pairs remain
             fixed_alpha = {atom: library[t] for atom, t in assigned.items()}
@@ -237,49 +250,46 @@ def assign_library_types(atom_types, alpha, ln_rmse, model, data, library, curre
                     after, start = estimate(after_types, after_fixed, [m], model)
                     changes.append(Change(after - before, (group, t), f"{m} {', '.join(group)}  ->  {t}",
                                           after_types, after_assigned, [m], start))
-            kept = first_kept_change(changes, tried, ln_rmse, model, data, library, current, merged,
-                                     ("assigned  ", "not taken "))
+            kept = first_kept_change(search, changes, tried, ("assigned  ", "not taken "))
             if kept is None:
                 break
             c, loss, a = kept
             atom_types, assigned = c.atom_types, c.assigned
-            ln_rmse.update(loss)
+            search.ln_rmse.update(loss)
             alpha = {t: v for t, v in alpha.items() if t in atom_types.values()} | a
-    return atom_types, alpha, assigned, ln_rmse
+    return atom_types, alpha, assigned
 
 
-def merge_new_types(atom_types, alpha, ln_rmse, model, data, assigned, library, current, merged):
+def merge_new_types(search, atom_types, alpha, assigned):
     """Step 4 (S1 line 6, second part): pairs of new types merge, the assigned atoms held at their library
     values. The estimated rise of a merge is divided by the number of molecules whose atoms change type.
-    Returns (new types, their alphas, {molecule: ln RMSE})."""
-    fixed_alpha, tried = {atom: library[t] for atom, t in assigned.items()}, set()
+    Returns (new types, their alphas)."""
+    fixed_alpha, tried = {atom: search.library[t] for atom, t in assigned.items()}, set()
     while True:                                      # S1 line 7: while untried pairs remain
         changes = []
         for t1, t2 in itertools.combinations(sorted(set(atom_types.values())), 2):
             if not can_share_type(t1, t2) or (t1, t2) in tried:
                 continue
             merged_types, new = merge(atom_types, t1, t2)
-            merged[new] = (t1, t2)
+            search.merged_from[new] = (t1, t2)
             changing = {m for (m, _), t in atom_types.items() if t in (t1, t2)}
             names = P.linked(merged_types, changing)     # and every molecule that shares a type with them
-            after, start = estimate(merged_types, fixed_alpha, names, model)
-            before, _ = estimate(atom_types, fixed_alpha, names, model)
+            after, start = estimate(merged_types, fixed_alpha, names, search.model)
+            before, _ = estimate(atom_types, fixed_alpha, names, search.model)
             changes.append(Change((after - before) / len(changing), (t1, t2), new,
                                   merged_types, assigned, names, start))
-        kept = first_kept_change(changes, tried, ln_rmse, model, data, library, current, merged,
-                                 ("merged    ", "kept apart"))
+        kept = first_kept_change(search, changes, tried, ("merged    ", "kept apart"))
         if kept is None:
-            return atom_types, alpha, ln_rmse
+            return atom_types, alpha
         c, loss, a = kept
         atom_types = c.atom_types
-        ln_rmse.update(loss)
+        search.ln_rmse.update(loss)
         alpha = {t: v for t, v in alpha.items() if t in atom_types.values()} | a
 
 
 def family_atom_types(data, library):
     """Steps 1-4 for one family (`data`), given the library ({atom type: alpha}).
     Returns (new types, their alphas, atom -> library type)."""
-    current, merged = {}, {}                         # for fit_or_restart: this family's trial fits only
     atom_types, alpha, ln_rmse = P.one_type_per_atom(data), {}, {}
     for m in data:                                   # S1 line 4: each molecule alone, every heavy atom a new type
         loss, a = J.fit(atom_types, [m], data, {t: P.START[t[0]] for t in atom_types.values()})
@@ -287,11 +297,10 @@ def family_atom_types(data, library):
         ln_rmse.update(loss)
     model = {m: J.curvature(m, {lab: alpha[t] for (mm, lab), t in atom_types.items() if mm == m}, data)
              for m in data}                          # S1 line 5: H_ij, the quadratic model of each molecule
-    atom_types, alpha, assigned, ln_rmse = assign_library_types(atom_types, alpha, ln_rmse, model, data, library,
-                                                                current, merged)
+    search = FamilySearch(data, library, model, ln_rmse)
+    atom_types, alpha, assigned = assign_library_types(search, atom_types, alpha)
     print(f"\n{len(assigned)} atoms assigned a library atom type\n", flush=True)
-    atom_types, alpha, ln_rmse = merge_new_types(atom_types, alpha, ln_rmse, model, data, assigned, library,
-                                                 current, merged)
+    atom_types, alpha = merge_new_types(search, atom_types, alpha, assigned)
     return atom_types, alpha, assigned
 
 
