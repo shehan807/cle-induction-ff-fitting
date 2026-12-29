@@ -30,8 +30,8 @@ exact too.
 
 What to expect: ln RMS equals that of polarizabilities.py to its relaxation tolerance (~1e-6
 relative). fit finds the exact minimum; the finite-difference fit stops where its gradient (step 1e-4)
-vanishes, which is not quite the minimum, so on the four molecules the values differ from
-polarizabilities.csv by up to 3.5e-4 relative (acetic acid C00, the flattest direction).
+vanishes, which is not quite the minimum: on the four monomers, with the types of an earlier search
+over them, the values differed by up to 3.5e-4 relative (acetic acid C00, the flattest direction).
 
     import polarizabilities_jax as J
     J.start_pool(24, data)          optional: fit evaluates the molecules in parallel processes
