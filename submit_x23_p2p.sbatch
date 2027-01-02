@@ -1,12 +1,12 @@
 #!/bin/bash
-# All-frequency CamCASP responses of the 23 molecules on a Slurm cluster (here PACE Phoenix), one array
-# task per molecule. Submit from this folder, with CAMCASP set:
+# All-frequency CamCASP responses of the 23 molecules on a Slurm cluster, one array task per molecule.
+# Submit from this folder, with CAMCASP set:
 #   mkdir -p slurm_logs && sbatch submit_x23_p2p.sbatch
-# Edit for your cluster: the account (-A) and queue (-q), and the three lines that activate an
-# environment with Psi4. Larger molecules need more than 8 h and 64 GB (see README): raise -t, --mem
+# Fill in for your cluster: the account (-A), the queue (-q), and the lines that activate an environment
+# with Psi4. Larger molecules need more than 8 h and 64 GB (see README): raise -t, --mem
 # and CAMCASP_MEMORY_GB (4 GB below --mem) and pick their tasks with --array.
-#SBATCH -A gts-jmcdaniel43-chemx
-#SBATCH -q inferno
+#SBATCH -A <account>
+#SBATCH -q <queue>
 #SBATCH -N 1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
@@ -17,9 +17,10 @@
 #SBATCH -o slurm_logs/%x_%A_%a.out
 set -eo pipefail
 
-module load anaconda3
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate p4_camcasp
+# Activate an environment with Psi4 here, for example:
+#   module load <module that provides conda>
+#   source "$(conda info --base)/etc/profile.d/conda.sh"
+#   conda activate <environment>
 
 export CAMCASP=${CAMCASP:?set CAMCASP to the CamCASP folder before sbatch}
 export PATH="$CAMCASP/bin:$PATH"

@@ -104,9 +104,8 @@ starts from. The static file is left in `p2p/` as above. Without names, all 23 m
 ## On a cluster
 
 `submit_x23_p2p.sbatch` runs `p2p_responses_allfreq.py` as a Slurm array job, one task per molecule,
-each with 16 cores, 64 GB and 8 hours (written for PACE Phoenix). In it, change the account (`-A`),
-the queue (`-q`) and the three lines that activate an environment with Psi4. Then, in a copy of
-this repository on the cluster:
+each with 16 cores, 64 GB and 8 hours. In it, fill in the account (`-A`), the queue (`-q`) and the
+lines that activate an environment with Psi4. Then, in a copy of this repository on the cluster:
 
     export CAMCASP=/path/to/camcasp
     mkdir -p slurm_logs
